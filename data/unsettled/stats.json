@@ -1,0 +1,23 @@
+{
+  "suite": "unsettled",
+  "tptp_version": "v10.0.0",
+  "library_per_status": {
+    "Unknown": 159,
+    "Open": 4
+  },
+  "candidates": 37,
+  "selected": 37,
+  "selected_per_status": {
+    "Unknown": 33,
+    "Open": 4
+  },
+  "domains": {
+    "GEO": 30,
+    "GRA": 1,
+    "NUM": 2,
+    "NUN": 4
+  },
+  "exclusion_reasons": {},
+  "max_formulas": 40,
+  "max_atoms": 150
+}

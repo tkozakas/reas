@@ -1,0 +1,42 @@
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small,
+  every node/.append style={execute at begin node={\setstretch{1}}},
+  box/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=1.0cm},
+  tool/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=1.0cm, fill=black!4},
+  res/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=0.8cm},
+  lbl/.style={font=\footnotesize, align=center}]
+  \node[box] (prob) {1. Problem with known answer};
+  \node[box, right=8mm of prob, yshift=16mm] (tptp) {2. TPTP file};
+  \node[box, right=8mm of prob, yshift=-16mm] (lean) {2. Lean statement, proof left open};
+
+  \node[tool, right=8mm of tptp] (atp) {3. Vampire and E, \proverLimit{} s each};
+  \node[res, right=8mm of atp] (atpout) {valid, not valid, or nothing};
+
+  \node[tool, right=8mm of lean, yshift=8mm] (verdict) {4. Model, verdict mode};
+  \node[res, right=8mm of verdict] (verdictout) {valid or not valid, not checked};
+
+  \node[tool, below=12mm of verdict] (proof) {5. Model, proof mode};
+  \node[tool, text width=2.6cm, right=8mm of proof] (kernel) {Text check, then Lean};
+  \node[res, right=8mm of kernel, yshift=7mm] (ok) {accepted};
+  \node[res, right=8mm of kernel, yshift=-7mm, dashed] (none) {no answer after \maxAttempts{} attempts};
+
+  \node[box, text width=2.6cm, anchor=west] (cmp) at ([xshift=12mm]ok.east |- verdictout) {6. Compare problems solved, correctness, time, cost};
+
+  \draw[->] (prob) -- (tptp.west);
+  \draw[->] (prob) -- (lean.west);
+  \draw[->] (tptp) -- (atp);
+  \draw[->] (atp) -- (atpout);
+  \draw[->] (lean.east) -- (verdict.west);
+  \draw[->] (lean.east) -- (proof.west);
+  \draw[->] (verdict) -- (verdictout);
+  \draw[->] (proof) -- (kernel);
+  \draw[->] (kernel.east) -- (ok.west);
+  \draw[->, dashed] (kernel.east) -- (none.west);
+  \draw[->] (kernel.south) -- ++(0,-0.5) -| node[lbl, below, pos=0.25] {rejected: checker's message, next attempt} (proof.south);
+  \draw[->] (atpout.east) -- (cmp);
+  \draw[->] (verdictout.east) -- (cmp);
+  \draw[->] (ok.east) -- (cmp);
+  \draw[->, dashed] (none.east) -- (cmp);
+\end{tikzpicture}

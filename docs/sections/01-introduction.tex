@@ -1,0 +1,61 @@
+% !TEX root = ../magistrinis.tex
+\sectionnonum{Introduction}
+
+Language models are neural networks trained on large amounts of text to predict the next
+word. They answer many hard questions well, but they also state wrong answers with
+confidence. This is called hallucination. Standard training and
+evaluation reward a confident guess over an admission of uncertainty, so even the
+strongest current models still hallucinate \cite{kalai2025why}. Such errors matter where
+full reliability is needed, as in logical reasoning, mathematics or engineering.
+
+Logical reasoning is a field where correctness can be checked exactly. A logical
+reasoning problem gives a set of statements taken as true, called premises, and asks
+whether a further statement follows from them. The premises are written in first-order
+logic (FOL)\footnote{First-order logic: a formal language that describes objects and their
+relations with predicates and quantifiers such as $\forall$ (for all) and $\exists$ (there
+exists).}, which has a fixed syntax and clear rules of inference. A conclusion follows
+from the premises exactly when the formula \enquote{the premises imply the conclusion} is
+valid, so deciding this is deciding validity. The premises alone fix the answer, so a
+wrong answer is easy to detect.
+
+Step-by-step prompting and fine-tuning reduce errors, but a model stays a probabilistic
+system. Automated theorem provers, called provers below, work differently. They are
+deterministic programs that search for a proof by fixed rules. A prover is always correct
+when it answers, but on hard formulas the search can take long or never finish
+\cite{fitting1996fol}. A language model does not search. It writes an answer in one pass,
+which may be faster but may also be wrong. Its answer can still be judged as strictly as
+that of a prover. A proof is a finite object in which each step applies a stated rule, so
+a program can check it without knowing where it came from. A model can therefore be asked
+for a proof that a formula is valid, or for a countermodel that shows it is not, and a
+checker decides whether this justification is correct.
+
+A small example shows the whole idea. The premises are that every man is mortal and that
+Socrates is a man, and the conclusion is that Socrates is mortal. A model receives them
+in FOL and replies with a proof in Lean 4, a proof assistant whose kernel, the checker,
+accepts a proof only if every step is correct. If the conclusion did not follow, the
+model would reply with a countermodel instead, a small world in which the premises are
+true and the conclusion is false. The checker accepts or rejects the reply, and a prover
+such as Vampire receives the same problem and searches for its own proof.
+
+The aim of this work is to measure how well language models decide the validity of
+first-order formulas when they must also prove the answer, and to compare them with
+provers. An open-weights model is then fine-tuned and compared with its base model, and the
+models are also tested on problems whose answer is not known. The object of
+research is the validity decisions of language models and provers on first-order formulas.
+
+Eight objectives are set to reach this aim:
+
+\begin{enumerate}
+    \item Review prior work on logical reasoning with language models, the techniques used to improve their answers, and the systems that check generated proofs.
+    \item Build two evaluation sets with known validity, one from FOLIO and one from TPTP by difficulty, and a separate training pool, and select the checker, the provers, and the metrics.
+    \item Measure how often the models decide validity correctly in verdict mode, where the model answers without a checker.
+    \item Build the proof mode, in which the model writes a proof or a countermodel, the checker verifies it, and a rejected answer is retried with the checker's message.
+    \item Measure how many answers the checker rejects, and why.
+    \item Compare the models in both modes with the provers in problems solved, time, correctness, and cost, and test whether a prover and a model together solve more problems than either alone, with the first verified answer used.
+    \item Select an open-weights model from the comparison, fine-tune it on its own answers that the checker accepted, and compare it with the base model.
+    \item Test the models on TPTP problems whose status is unknown.
+\end{enumerate}
+
+The expected result is a picture of which formulas each kind of system solves,
+whether fine-tuning on its own checked answers raises the number of problems an open-weights model solves,
+and whether a model can answer a problem that no prover has solved.

@@ -1,0 +1,659 @@
+{"id": "folio_train_1127", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1128", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1129", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_20", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_21", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_22", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_392", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_393", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_394", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_636", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_690", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1192", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1193", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1194", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1195", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1196", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_551", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_249", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_250", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1173", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1174", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1175", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1176", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1177", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1005", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1006", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1007", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_518", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1385", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1386", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1387", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1388", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_430", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_431", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1142", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1143", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1144", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1145", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1146", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1205", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1206", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1207", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1198", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1169", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1170", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1171", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1172", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_69", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_70", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_71", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1008", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1009", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1010", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1068", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1069", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1070", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1071", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1072", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1073", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1074", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1075", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_709", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_881", "label": "False", "stage": "unsupported", "reason": "unsupported character ':'"}
+{"id": "folio_train_882", "label": "True", "stage": "unsupported", "reason": "unsupported character ':'"}
+{"id": "folio_train_883", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character ':'"}
+{"id": "folio_train_911", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_912", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_725", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_976", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_977", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_978", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_464", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_465", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_466", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_1307", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1308", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1309", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_671", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_177", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_178", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_179", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_222", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_224", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1290", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1291", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_841", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_842", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1060", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1061", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1062", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1134", "label": "False", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_1136", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1137", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1138", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1139", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_735", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_628", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_375", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1372", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1373", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1374", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1375", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1376", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1377", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_135", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_136", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_137", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_816", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_817", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_818", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_376", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_377", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_427", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_428", "label": "Uncertain", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_667", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_655", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_656", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1000", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1001", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1131", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1132", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1408", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1409", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1250", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1251", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1252", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_939", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_940", "label": "False", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_494", "label": "Uncertain", "stage": "unsupported", "reason": "predicate HandedTo used with two arities"}
+{"id": "folio_train_495", "label": "Uncertain", "stage": "unsupported", "reason": "predicate HandedTo used with two arities"}
+{"id": "folio_train_496", "label": "Uncertain", "stage": "unsupported", "reason": "predicate HandedTo used with two arities"}
+{"id": "folio_train_899", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_686", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_696", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_419", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_420", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_733", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_111", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1118", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1119", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_599", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_600", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_296", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_358", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_359", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_432", "label": "False", "stage": "unsupported", "reason": "unexpected term token ')'"}
+{"id": "folio_train_433", "label": "True", "stage": "unsupported", "reason": "unexpected term token ')'"}
+{"id": "folio_train_434", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected term token ')'"}
+{"id": "folio_train_692", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_693", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_993", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_994", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_995", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_776", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_777", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_778", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_395", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1211", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected term token '('"}
+{"id": "folio_train_1212", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected term token '('"}
+{"id": "folio_train_1213", "label": "False", "stage": "unsupported", "reason": "unexpected term token '('"}
+{"id": "folio_train_1214", "label": "True", "stage": "unsupported", "reason": "unexpected term token '('"}
+{"id": "folio_train_32", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_198", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_199", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_326", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_327", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_328", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_329", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_961", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_962", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_963", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_683", "label": "True", "stage": "unsupported", "reason": "predicate Can used with two arities"}
+{"id": "folio_train_684", "label": "False", "stage": "unsupported", "reason": "predicate Can used with two arities"}
+{"id": "folio_train_650", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_651", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_572", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_573", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_574", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1090", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1091", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1092", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1093", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1094", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1277", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1278", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1279", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_86", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_87", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_88", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_17", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_18", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_19", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_737", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1378", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1379", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1380", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_712", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_660", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_661", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_662", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1047", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1048", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1049", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1050", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1051", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1052", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1053", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1054", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1055", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1056", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_228", "label": "Uncertain", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_907", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_908", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_435", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_436", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_209", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1021", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1022", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_732", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1002", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1003", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1004", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_615", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '≠'"}
+{"id": "folio_train_616", "label": "True", "stage": "unsupported", "reason": "unsupported character '≠'"}
+{"id": "folio_train_1237", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1238", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_453", "label": "Uncertain", "stage": "unsupported", "reason": "expected ',' or ')', got '.'"}
+{"id": "folio_train_454", "label": "Uncertain", "stage": "unsupported", "reason": "expected ',' or ')', got '.'"}
+{"id": "folio_train_455", "label": "Uncertain", "stage": "unsupported", "reason": "expected ',' or ')', got '.'"}
+{"id": "folio_train_1343", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_834", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_835", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_836", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_967", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_968", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_969", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_837", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_838", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_746", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_983", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1300", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_691", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_611", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_612", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_613", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_614", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1017", "label": "Uncertain", "stage": "unsupported", "reason": "predicate Enjoy used with two arities"}
+{"id": "folio_train_1018", "label": "False", "stage": "unsupported", "reason": "predicate Enjoy used with two arities"}
+{"id": "folio_train_1019", "label": "True", "stage": "unsupported", "reason": "predicate Enjoy used with two arities"}
+{"id": "folio_train_714", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_945", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_946", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_462", "label": "Uncertain", "stage": "disagree", "reason": "vampire status ContradictoryAxioms, expected CounterSatisfiable"}
+{"id": "folio_train_463", "label": "True", "stage": "disagree", "reason": "vampire status ContradictoryAxioms, expected Theorem"}
+{"id": "folio_train_617", "label": "True", "stage": "unsupported", "reason": "predicate Work used with two arities"}
+{"id": "folio_train_1199", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1200", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1201", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_498", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_31", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1147", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1149", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1150", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1151", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_585", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_586", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_588", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1370", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1371", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_195", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_196", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1042", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1043", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_174", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_175", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_176", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1155", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1156", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1157", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1158", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1178", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1179", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1180", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_138", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_139", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_140", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_823", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_824", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_825", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_826", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_827", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_283", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_284", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_885", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_886", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_448", "label": "Uncertain", "stage": "unsupported", "reason": "expected ',' or ')', got 'bolt'"}
+{"id": "folio_train_640", "label": "Uncertain", "stage": "unsupported", "reason": "bad binder '('"}
+{"id": "folio_train_641", "label": "Uncertain", "stage": "unsupported", "reason": "bad binder '('"}
+{"id": "folio_train_642", "label": "True", "stage": "unsupported", "reason": "bad binder '('"}
+{"id": "folio_train_643", "label": "True", "stage": "unsupported", "reason": "bad binder '('"}
+{"id": "folio_train_644", "label": "Uncertain", "stage": "unsupported", "reason": "bad binder '('"}
+{"id": "folio_train_761", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_762", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_763", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_151", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_153", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_80", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_81", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_82", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1223", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character 'è'"}
+{"id": "folio_train_1224", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character 'è'"}
+{"id": "folio_train_1225", "label": "False", "stage": "unsupported", "reason": "unsupported character 'è'"}
+{"id": "folio_train_1226", "label": "True", "stage": "unsupported", "reason": "unsupported character 'è'"}
+{"id": "folio_train_597", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_598", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1166", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1167", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1168", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_61", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_620", "label": "True", "stage": "unsupported", "reason": "predicate CanInjure used with two arities"}
+{"id": "folio_train_1215", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1216", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1217", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1218", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_710", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_916", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_917", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_919", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_920", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1286", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1287", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1288", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_540", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_541", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_984", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_985", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_986", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1023", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1024", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1025", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_624", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_12", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_258", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_259", "label": "Uncertain", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_1058", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1059", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1035", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1037", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1045", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1046", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_858", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_859", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_860", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_861", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_862", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_722", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_952", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_954", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1296", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1297", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_490", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_313", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_314", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_315", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_273", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_274", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_275", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_566", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_567", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_568", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1154", "label": "True", "stage": "unsupported", "reason": "expected ')', got 'v'"}
+{"id": "folio_train_589", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_590", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_591", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_264", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_265", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_266", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_626", "label": "False", "stage": "unsupported", "reason": "unsupported character 'Ś'"}
+{"id": "folio_train_627", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character 'Ś'"}
+{"id": "folio_train_418", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_336", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_337", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_338", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_844", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_845", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1080", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1081", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1082", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1083", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_925", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_926", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1280", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1281", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1282", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_539", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1334", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1335", "label": "False", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_298", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_299", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_300", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_213", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_214", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_215", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_216", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_217", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_205", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_206", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1101", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1102", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1103", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1104", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1105", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1107", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1108", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1109", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_509", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_632", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_633", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_1357", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1358", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1359", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_1360", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_352", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_353", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_354", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_226", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_990", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_991", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_992", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_25", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_26", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_27", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_28", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_351", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1181", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1182", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1183", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_452", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_629", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_120", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_121", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_122", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_364", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_365", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_47", "label": "True", "stage": "unsupported", "reason": "unsupported character \"'\""}
+{"id": "folio_train_48", "label": "True", "stage": "unsupported", "reason": "unsupported character \"'\""}
+{"id": "folio_train_49", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character \"'\""}
+{"id": "folio_train_50", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character \"'\""}
+{"id": "folio_train_479", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_480", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_231", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_232", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_233", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_781", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_740", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_594", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_831", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_832", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_833", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_382", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_383", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_384", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1221", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1222", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_318", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_734", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_711", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1085", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1086", "label": "False", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_train_1087", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1088", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1089", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_123", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_124", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_125", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_458", "label": "Uncertain", "stage": "disagree", "reason": "vampire status ContradictoryAxioms, expected CounterSatisfiable"}
+{"id": "folio_train_459", "label": "True", "stage": "disagree", "reason": "vampire status ContradictoryAxioms, expected Theorem"}
+{"id": "folio_train_460", "label": "True", "stage": "disagree", "reason": "vampire status ContradictoryAxioms, expected Theorem"}
+{"id": "folio_train_800", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_801", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_168", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_169", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_170", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_716", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_41", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_42", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_43", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1231", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1232", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1233", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_1234", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_793", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_330", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_331", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_train_332", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_544", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_545", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_train_731", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_744", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_682", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_333", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_334", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_335", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1227", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1228", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1229", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_1230", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_555", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_556", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1322", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_1323", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_863", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_864", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_866", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_867", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_868", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_869", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_870", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_871", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_141", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_142", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_143", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_14", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_15", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_16", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_309", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_310", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_311", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_312", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_503", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_504", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_505", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_train_973", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_974", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_975", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_468", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_747", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_672", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_673", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_674", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_675", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_train_1253", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1254", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1255", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1256", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_1257", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_train_413", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_414", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_415", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_train_554", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_292", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_train_293", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_train_401", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_1014", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_1015", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_1016", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_57", "label": "True", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_validation_58", "label": "Uncertain", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_validation_59", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_validation_893", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_894", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_895", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_289", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_291", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_621", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_623", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_927", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_928", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_929", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_1029", "label": "True", "stage": "unsupported", "reason": "unsupported character 'ś'"}
+{"id": "folio_validation_1030", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character 'ś'"}
+{"id": "folio_validation_1031", "label": "False", "stage": "unsupported", "reason": "unsupported character 'ś'"}
+{"id": "folio_validation_456", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_457", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_904", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y1984'"}
+{"id": "folio_validation_905", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y1984'"}
+{"id": "folio_validation_906", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y1984'"}
+{"id": "folio_validation_608", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_4", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_5", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_6", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_548", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_549", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_665", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_819", "label": "Uncertain", "stage": "unsupported", "reason": "predicate BoughtToEarnProfitFrom used with two arities"}
+{"id": "folio_validation_820", "label": "False", "stage": "unsupported", "reason": "predicate BoughtToEarnProfitFrom used with two arities"}
+{"id": "folio_validation_821", "label": "True", "stage": "unsupported", "reason": "predicate BoughtToEarnProfitFrom used with two arities"}
+{"id": "folio_validation_254", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_979", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_980", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_981", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_754", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_688", "label": "True", "stage": "unsupported", "reason": "unsupported character '⟷'"}
+{"id": "folio_validation_546", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_547", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_476", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_477", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_478", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_1366", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_1367", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_1368", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_1012", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_1013", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_560", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_561", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_562", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_958", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_959", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_960", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_706", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_527", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_528", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_529", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_440", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_786", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_787", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_788", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1348", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1349", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1350", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_846", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_847", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_848", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_849", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_74", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_75", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_76", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_580", "label": "False", "stage": "disagree", "reason": "premises -> not conclusion has status CounterSatisfiable"}
+{"id": "folio_validation_388", "label": "True", "stage": "disagree", "reason": "vampire status CounterSatisfiable, expected Theorem"}
+{"id": "folio_validation_1327", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_1328", "label": "False", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_1329", "label": "True", "stage": "unsupported", "reason": "unbound variable 'x'"}
+{"id": "folio_validation_133", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_134", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1414", "label": "False", "stage": "disagree", "reason": "vampire status Theorem, expected CounterSatisfiable"}
+{"id": "folio_validation_964", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_965", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_966", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_702", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1244", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_1245", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_1246", "label": "True", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_1247", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_736", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_803", "label": "False", "stage": "unsupported", "reason": "predicate GivenOutOn used with two arities"}
+{"id": "folio_validation_804", "label": "True", "stage": "unsupported", "reason": "predicate GivenOutOn used with two arities"}
+{"id": "folio_validation_941", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_942", "label": "False", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_943", "label": "True", "stage": "unsupported", "reason": "unsupported character '-'"}
+{"id": "folio_validation_703", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1270", "label": "False", "stage": "unsupported", "reason": "trailing token ')'"}
+{"id": "folio_validation_189", "label": "True", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_190", "label": "False", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_191", "label": "Uncertain", "stage": "unsupported", "reason": "unexpected end of formula"}
+{"id": "folio_validation_411", "label": "False", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_412", "label": "Uncertain", "stage": "unsupported", "reason": "unbound variable 'y'"}
+{"id": "folio_validation_1324", "label": "Uncertain", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1325", "label": "False", "stage": "unsupported", "reason": "unsupported character '='"}
+{"id": "folio_validation_1326", "label": "True", "stage": "unsupported", "reason": "unsupported character '='"}

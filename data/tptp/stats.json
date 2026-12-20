@@ -1,0 +1,177 @@
+{
+  "suite": "tptp",
+  "tptp_version": "v10.0.0",
+  "candidates": 2692,
+  "candidates_per_band": {
+    "0.0": 1114,
+    "0.1": 201,
+    "0.2": 198,
+    "0.3": 203,
+    "0.4": 222,
+    "0.5": 150,
+    "0.6": 216,
+    "0.7": 107,
+    "0.8": 116,
+    "0.9": 67,
+    "1.0": 98
+  },
+  "candidates_per_band_status": {
+    "0.0": {
+      "Theorem": 814,
+      "CounterSatisfiable": 300
+    },
+    "0.1": {
+      "Theorem": 201,
+      "CounterSatisfiable": 0
+    },
+    "0.2": {
+      "Theorem": 198,
+      "CounterSatisfiable": 0
+    },
+    "0.3": {
+      "Theorem": 199,
+      "CounterSatisfiable": 4
+    },
+    "0.4": {
+      "Theorem": 222,
+      "CounterSatisfiable": 0
+    },
+    "0.5": {
+      "Theorem": 150,
+      "CounterSatisfiable": 0
+    },
+    "0.6": {
+      "Theorem": 157,
+      "CounterSatisfiable": 59
+    },
+    "0.7": {
+      "Theorem": 107,
+      "CounterSatisfiable": 0
+    },
+    "0.8": {
+      "Theorem": 116,
+      "CounterSatisfiable": 0
+    },
+    "0.9": {
+      "Theorem": 67,
+      "CounterSatisfiable": 0
+    },
+    "1.0": {
+      "Theorem": 87,
+      "CounterSatisfiable": 11
+    }
+  },
+  "examined": 210,
+  "selected": 125,
+  "selected_per_band": {
+    "0.0": {
+      "entailed": 10,
+      "open": 10
+    },
+    "0.1": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.2": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.3": {
+      "entailed": 10,
+      "open": 3
+    },
+    "0.4": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.5": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.6": {
+      "entailed": 10,
+      "open": 2
+    },
+    "0.7": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.8": {
+      "entailed": 10,
+      "open": 0
+    },
+    "0.9": {
+      "entailed": 10,
+      "open": 0
+    },
+    "1.0": {
+      "entailed": 10,
+      "open": 0
+    }
+  },
+  "selected_per_kind": {
+    "entailed": 110,
+    "open": 15
+  },
+  "domains": {
+    "ALG": 5,
+    "BOO": 1,
+    "GEO": 2,
+    "GRA": 3,
+    "GRP": 5,
+    "ITP": 1,
+    "KLE": 18,
+    "KRS": 4,
+    "LAT": 1,
+    "LCL": 9,
+    "MGT": 3,
+    "NLP": 3,
+    "NUM": 4,
+    "NUN": 4,
+    "PHI": 3,
+    "PUZ": 2,
+    "REL": 8,
+    "SET": 22,
+    "SEU": 7,
+    "SEV": 6,
+    "SWV": 2,
+    "SWW": 6,
+    "SWX": 1,
+    "SYN": 4,
+    "TOP": 1
+  },
+  "exclusion_reasons": {
+    "no_model: model search status Timeout": 67,
+    "unsupported: unsupported symbol '$true'": 17,
+    "no_model: model search status GaveUp": 1
+  },
+  "near_miss": 95,
+  "near_miss_per_band": {
+    "0.0": 0,
+    "0.1": 10,
+    "0.2": 10,
+    "0.3": 7,
+    "0.4": 10,
+    "0.5": 10,
+    "0.6": 8,
+    "0.7": 10,
+    "0.8": 10,
+    "0.9": 10,
+    "1.0": 10
+  },
+  "near_miss_without_hint": 26,
+  "near_miss_exclusion_reasons": {
+    "near_miss: model search status Timeout": 145,
+    "near_miss: model search status Unknown": 1
+  },
+  "near_miss_limit_seconds": 60,
+  "near_miss_tries": 6,
+  "seed": 42,
+  "per_band": 10,
+  "per_band_not_valid": 10,
+  "max_per_domain": 3,
+  "max_formulas": 40,
+  "max_atoms": 150,
+  "vampire_limit_seconds": 60,
+  "reference_limit_seconds": 300
+}

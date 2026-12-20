@@ -1,0 +1,103 @@
+% !TEX root = ../magistrinis.tex
+\section{Fine-tuning}
+\label{sec:fine-tuning}
+
+Chapter~\ref{sec:results} compared the models as they are, and Section~\ref{subsec:ft-candidate} chose DeepSeek Flash because most of its failures are cut-off replies. This chapter trains it on its own answers that the checker accepted, so that it learns to give proofs and countermodels short enough to pass the check, and then compares the tuned model with the base model, DeepSeek Flash before training. Fig~\ref{fig:finetune-flow} shows the steps from the training pool to the comparison, and the point to look at is which answers become training examples.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.8\linewidth}{!}{\input{figures/finetune-flow.tikz}}
+  \caption{Fine-tuning of DeepSeek Flash on its own answers that Lean accepted, followed by the comparison with DeepSeek Flash.}
+  \label{fig:finetune-flow}
+\end{figure}
+
+Only answers that Lean accepted reach the training data, so the tuned model sees no wrong proofs and no countermodels that fail the check.
+
+\subsection{Training pool}
+\label{subsec:ft-data}
+The training pool holds \ftPool{} TPTP problems. It is built like the TPTP suite from problems that are not in it (Section~\ref{subsec:design-task}). It has up to \ftPoolPerBand{} valid problems per rating band and the same number of near-miss twins, so each band has as many not valid as valid problems. Band 0.9 has fewer, because TPTP has fewer such problems outside the suite.
+
+DeepSeek Flash answers every pool problem once in proof mode. The prompt is the evaluation prompt, the output limit is \maxOutputTokens{} tokens and a rejected answer is retried up to \maxAttempts{} attempts. Each problem that Lean accepts gives one training example, which is its accepted answer, including the reasoning of the model. A problem without an accepted answer gives none, and the limit makes \maxOutputTokens{} tokens the hard cap for every example. Table~\ref{tab:ft-pool} gives the pool by rating band, like Table~\ref{tab:tptp-dataset} for the TPTP suite, together with the examples each band gives.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The training pool by rating band. Examples are the problems that DeepSeek Flash solved in proof mode.}
+  \label{tab:ft-pool}
+  \input{generated/tables/ft_pool.tex}
+\end{table}
+
+DeepSeek Flash solves \ftExamples{} of the \ftAnswered{} problems, or \ftExamplesPercent{} percent, so the training set has \ftExamples{} examples. Most examples come from the easier bands, and the hardest bands give the fewest.
+
+\subsection{Training}
+\label{subsec:ft-training}
+The training runs on Fireworks \cite{fireworks2026training}, a cloud platform that hosts open-weights models and fine-tunes them with low-rank adaptation (LoRA)\footnote{Low-rank adaptation: a training method that adds small low-rank matrices to the weights of a model and trains only these, so the original weights stay unchanged.} \cite{hu2021lora}. The model learns to reproduce the example answers, reasoning included. Training a model on its own answers that pass a check follows STaR \cite{zelikman2022star}. There is one run from DeepSeek Flash, with rank \ftLoraRank{}, learning rate \ftLearningRate{}, batch size \ftBatchSize{} and \ftEpochs{} epoch.
+
+\subsection{Evaluation}
+\label{subsec:ft-evaluation}
+The tuned model answers the \tptpSelected{} problems of the TPTP suite in proof mode and in verdict mode, with an output limit of \maxOutputTokens{} tokens, on a Fireworks deployment. It is compared with the base model at the same limit. The base model at \tptpLimitLongTokens{} tokens (Chapter~\ref{sec:results}) is a reference that shows how close training for the lower limit gets to a higher limit. FOLIO is left out of this comparison, because DeepSeek Flash answers it with an accuracy of \flashVerdictAccuracy{} percent in verdict mode.
+
+The tuned model runs on its own deployment and the base model on a shared service, and the two platforms write tokens at different speeds. Seconds would therefore measure the platform more than the model, so the comparison uses tokens and attempts. Six measures are compared. They are the problems solved in proof mode within the \maxAttempts{} attempts, the attempts used, the output tokens spent per solved problem, the median length of the proofs that Lean accepted, the share of attempts cut off at the output limit and the accuracy in verdict mode.
+
+\subsection{Results}
+\label{subsec:ft-results}
+Table~\ref{tab:ft-comparison} compares the tuned model with the base model at the same limit, and with the base model at \tptpLimitLongTokens{} tokens as a reference.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Base and tuned DeepSeek Flash on the \tptpSelected{} TPTP problems. The limit is the output limit in tokens. Proof solved counts the problems solved within the \maxAttempts{} attempts without a time limit, so it can be above the count within \tptpLongTime{} minutes of Table~\ref{tab:proof}. Tokens per solved count all output tokens of all attempts, and the median tokens are per accepted proof.}
+  \label{tab:ft-comparison}
+  \input{generated/tables/ft_comparison.tex}
+\end{table}
+
+The tuned model solves \ftTunedProof{} of the \tptpSelected{} problems in proof mode, against \ftBaseProof{} for the base model. It solves \ftGained{} problems that the base model does not and loses \ftLost{}.
+
+The tuned model also spends less. It needs \ftTunedAttempts{} attempts against \ftBaseAttempts{} and \ftTunedPerSolved{} thousand output tokens per solved problem against \ftBasePerSolved{}, because it solves more problems at the first attempt and fewer of its attempts are cut off.
+
+The gain comes with shorter answers. The tuned model is cut off in \ftTunedCut{} percent of its attempts, against \ftBaseCut{} percent for the base model, and its accepted proofs have a median of \ftTunedTokens{} output tokens, against \ftBaseTokens{}. Verdict mode barely changes, with an accuracy of \ftTunedVerdict{} percent against \ftBaseVerdict{} percent, because the training used proof mode answers only.
+
+The tuned model does not reach the base model at the higher limit, which solves \ftLongProof{} problems. Training closes about half of the gap between the two limits, and most rejected attempts are still cut off, so the output length remains the main obstacle.
+
+Fig~\ref{fig:ft-bands} splits the solved problems by rating band, like Fig~\ref{fig:band-solve} for the comparison, so it shows where the training helps.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[heatmap, width=0.86\linewidth, height=3.6cm, colorbar=false,
+      colormap={solved}{rgb255(0cm)=(247,251,255); rgb255(1cm)=(107,174,214); rgb255(2cm)=(8,69,148)},
+      point meta min=0, point meta max=100, every node near coord/.append style={font=\scriptsize},
+      xtick={0,...,\bandMatrixLastX}, ytick={0,...,\ftBandMatrixLastY},
+      xticklabels/.expand once=\bandMatrixBands, yticklabels/.expand once=\ftBandMatrixRows,
+      xlabel={TPTP rating band}, x tick label style={rotate=0},
+      visualization depends on={value \thisrow{label} \as \celllabel},
+      visualization depends on={value \thisrow{dark} \as \celldark},
+      nodes near coords={\ifnum\celldark=1 \textcolor{white}{\celllabel}\else\celllabel\fi}]
+      \addplot[matrix plot*, mesh/cols=\bandMatrixCols, point meta=explicit] table[x=x, y=y, meta=value] {generated/plots/ft_band_matrix.dat};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Problems solved in proof mode per rating band within the \maxAttempts{} attempts, out of \tptpBandZeroZeroSelected{} in each band, for the base model and the tuned model at \maxOutputTokens{} tokens and the base model at \tptpLimitLongTokens{} tokens.}
+  \label{fig:ft-bands}
+\end{figure}
+
+The tuned model gains the most in the hard bands from 0.7 to 1.0, where the base model is cut off most often, and there it closes about half of the gap to the base model at the higher limit. In the easier bands the tuned model and the base model solve about the same.
+
+Fig~\ref{fig:ft-rejections} counts the rejected proof mode attempts by reason for the three runs, so it shows which mistakes the training removed.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[resplot, ybar, bar width=4pt, width=\linewidth, height=5.5cm, symbolic x coords={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified,countermodel_shape}, xtick={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified}, xticklabels={no JSON,cut off,forbidden tactic,syntax error,goals left,type error,Lean timeout,bad countermodel format,not falsified}, xmax=not_falsified, x tick label style={rotate=40, anchor=east, font=\scriptsize}, ylabel={Rejected attempts}, ymin=0, ymax=\ftRejectionsMax, enlarge x limits=0.08, enlarge y limits={upper, value=0.15}, nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west}, legend pos=north east, legend style={draw=none, fill=white}, area legend]
+      \addplot[fill=cyan!70!black, draw=none] table[x=category, y=Base] {generated/plots/ft_rejections.dat};
+      \addlegendentry{DeepSeek Flash, \maxOutputTokens{} tokens}
+      \addplot[fill=orange!85!black, draw=none] table[x=category, y=Tuned] {generated/plots/ft_rejections.dat};
+      \addlegendentry{Tuned model, \maxOutputTokens{} tokens}
+      \addplot[fill=blue!60!black, draw=none] table[x=category, y=Long] {generated/plots/ft_rejections.dat};
+      \addlegendentry{DeepSeek Flash, \tptpLimitLongTokens{} tokens}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Rejected proof mode attempts by reason for the base model, the tuned model and the base model at the higher output limit.}
+  \label{fig:ft-rejections}
+\end{figure}
+
+Training removes mostly cut-off replies, and the other reasons stay small for all three runs. The tuned model makes fewer type errors than the base model, and slightly more of its replies use a forbidden tactic or give a countermodel that does not make the formula false. The base model at the higher limit is cut off least, but its longer replies bring more forbidden tactics and failed countermodels, as in Chapter~\ref{sec:results}.

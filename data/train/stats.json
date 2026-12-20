@@ -1,0 +1,76 @@
+{
+  "suite": "train",
+  "tptp_candidates": 2692,
+  "tptp_eval_variants_removed": 184,
+  "tptp_selected": 1292,
+  "tptp_selected_per_band": {
+    "0.0": {
+      "entailed": 60,
+      "open": 60,
+      "near_miss": 0
+    },
+    "0.1": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.2": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.3": {
+      "entailed": 60,
+      "open": 1,
+      "near_miss": 59
+    },
+    "0.4": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.5": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.6": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.7": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.8": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    },
+    "0.9": {
+      "entailed": 46,
+      "open": 0,
+      "near_miss": 46
+    },
+    "1.0": {
+      "entailed": 60,
+      "open": 0,
+      "near_miss": 60
+    }
+  },
+  "tptp_exclusion_reasons": {
+    "no_model: model search status Timeout": 67,
+    "unsupported: unsupported symbol '$true'": 6
+  },
+  "selected": 1292,
+  "selected_per_truth": {
+    "not_valid": 646,
+    "valid": 646
+  },
+  "seed": 42,
+  "per_band": 60,
+  "vampire_limit_seconds": 60,
+  "reference_limit_seconds": 300
+}

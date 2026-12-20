@@ -1,0 +1,324 @@
+% !TEX root = ../magistrinis.tex
+
+\section{Approach}
+\label{sec:design}
+
+Fig~\ref{fig:experiment-flow} shows the steps that every problem goes through. (1) A
+problem is taken from a formula set with its known answer, valid or not valid. (2) The program writes it twice, as a TPTP file for the provers and as a Lean
+theorem with the proof left open for the models. (3) Vampire and E read the TPTP file.
+(4) In the verdict mode the model only says valid or not valid, and nothing is
+checked. (5) In the proof mode the model says valid and gives a Lean proof, or says not
+valid and gives a countermodel, and the
+checker verifies it. A rejected answer goes back to the model with the checker's
+message. (6) The results of all systems are compared.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/experiment-flow.tikz}}
+  \caption{The experiment for one problem. The numbers are the steps of the text.
+  Dashed arrows lead to no answer.}
+  \label{fig:experiment-flow}
+\end{figure}
+
+\subsection{Problem sets}
+\label{subsec:design-task}
+The work uses the four problem sets of Table~\ref{tab:sets}. The FOLIO set and the
+TPTP suite are the evaluation sets, and every system runs on them. The TPTP problems
+are chosen by difficulty, because the provers and the strongest models find the FOLIO
+problems easy. The training pool supplies the fine-tuning of
+chapter~\ref{sec:fine-tuning}, and the unknown set holds problems that nobody has
+solved. One program builds all four sets.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The four problem sets. The evaluation sets measure the systems, the
+  training pool supplies the training data of the fine-tuning, and the unknown set holds
+  problems without a known answer.}
+  \label{tab:sets}
+  \begin{tabular}{l l r l}
+    \hline
+    Set & Source & Problems & Used for \\
+    \hline
+    FOLIO set & FOLIO & \nSampled{} & verdict mode, chapter~\ref{sec:results} \\
+    TPTP suite & TPTP & \tptpSelected{} & verdict and proof mode, chapters~\ref{sec:results} and~\ref{sec:fine-tuning} \\
+    Training pool & TPTP & \ftPool{} & training data, chapter~\ref{sec:fine-tuning} \\
+    Unknown set & TPTP & \unsettledSelected{} & proof mode, chapter~\ref{sec:unknown} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Every FOLIO conclusion carries a label true, false or unknown
+(Table~\ref{tab:folioexample}). True means valid, and false or unknown mean not valid.
+The public train and validation splits hold \nLoaded{} examples, and
+Table~\ref{tab:dataset} gives the count after each of the four build steps. First, the
+program reads the first-order version that the FOLIO authors wrote and drops examples
+that use syntax it cannot read. Second, it writes each example as a TPTP file. Third,
+Vampire answers the file. The human versions contain mistakes, so an example is kept
+only if the answer of Vampire agrees with the label. Fourth, \nSampledValid{} examples
+are drawn for each label, so that true, false and unknown weigh the same.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Number of FOLIO examples after each step of the build, in total and by
+  kind.}
+  \label{tab:dataset}
+  \input{generated/tables/dataset.tex}
+\end{table}
+
+TPTP \tptpVersion{} has \tptpLibrary{} problems, each with a rating
+(Section~\ref{subsec:validity}). A rating of 0.0 means that every competition prover
+solves the problem, and 1.0 means that none does. Of the \tptpKnown{} first-order
+problems with a known answer, \tptpCandidates{} are small enough for the prompt of a
+model. They are grouped into \tptpBands{} bands by rating, and \perBand{} valid
+problems are drawn from each band, together with the few not valid ones that TPTP has.
+A valid problem is dropped when Vampire finds it not valid. A not valid problem is kept
+only when the model finder Mace4 \cite{mccune2010mace4} or Vampire finds a finite
+countermodel, because Lean can only check a finite one. Near-miss twins then fill each
+band up to as many not valid as valid problems, so that always answering valid scores
+half. A twin is a valid problem with one premise removed, kept only when one of the two
+tools finds a countermodel for it, and it keeps the rating of the problem it was made
+from. When the valid problems of a band give too few
+twins, other valid problems of the same band are used, and these stay out of the
+suite. The suite has \tptpSelected{} problems, half of them valid
+(Table~\ref{tab:tptp-dataset}). A problem with a rating below \tptpHardBand{} counts as
+easy, which gives \tptpEasySelected{} easy and \tptpHardSelected{} hard problems.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The TPTP suite by rating band. Candidates are the small problems with a
+  known answer.}
+  \label{tab:tptp-dataset}
+  \input{generated/tables/tptp_dataset.tex}
+\end{table}
+
+The training pool is built the same way from TPTP problems outside the suite, with
+\ftPoolPerBand{} valid problems per band and the near-miss twins. It has \ftPool{}
+problems and shares none with the evaluation sets, and no pool problem is another
+version or a twin of a suite problem.
+
+The unknown set holds the TPTP problems with the status Unknown or Open that pass the
+same size limits. It has \unsettledSelected{} problems. An accepted answer to one of
+them cannot be compared with a known answer, so these problems are reported apart from
+the suite (Chapter~\ref{sec:unknown}).
+
+Table~\ref{tab:rendering} shows the two renderings of step 2 for one problem, the Lean
+statement for the models and the TPTP file for the provers. In the Lean statement the
+premises are the named hypotheses \texttt{h1} to \texttt{h3}, the conclusion follows
+the last colon, and the proof block of the model replaces \texttt{<PROOF>}. The TPTP
+file calls the premises axioms and the conclusion the conjecture.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{One formula in the two renderings produced by the build. The line
+  \texttt{<PROOF>} marks where the proof block of the model is inserted.}
+  \label{tab:rendering}
+  \begin{tabular}{|p{0.95\linewidth}|}
+    \hline
+    Lean statement \\
+    \hline
+    \lstinputlisting[aboveskip=3pt,belowskip=0pt]{generated/listings/example.lean} \\
+    \hline
+    TPTP file \\
+    \hline
+    \lstinputlisting[firstline=2,aboveskip=3pt,belowskip=0pt]{generated/listings/example.p} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{How provers work}
+\label{subsec:design-provers}
+Fig~\ref{fig:prover-search} shows how Vampire and E answer a formula.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/prover-search.tikz}}
+  \caption{How a prover answers a formula. It searches for a contradiction by fixed rules until it finds one, finds a countermodel, or runs out of time.}
+  \label{fig:prover-search}
+\end{figure}
+
+A prover works by contradiction. It adds the opposite of the conclusion to the
+premises, rewrites everything as clauses, and combines pairs of clauses by a fixed
+rule, as in the Socrates proof of Fig~\ref{fig:resolution}. If a statement and its
+opposite both appear, the assumed opposite clashes with the premises, so the formula
+is valid. If the rule produces nothing new, or a separate search finds a countermodel,
+the formula is not valid. On a formula that is not valid the search can run forever
+\cite{fitting1996fol}, so every run has a time limit, and a run that reaches the limit
+gives no answer.
+
+\subsection{Provers and models}
+\label{subsec:design-models}
+\label{subsec:design-atp}
+\label{subsec:design-measures}
+Vampire \vampireVersion{} \cite{kovacs2013vampire} and E \eproverVersion{}
+\cite{schulz2019eprover} get \proverLimit{} seconds per problem, the same limit as the
+Lean check. Vampire runs its two competition schedules side by side, one that searches
+for a proof and one that searches for a countermodel, and its first answer counts. E
+runs in its automatic mode. On the TPTP suite they also run with
+limits of \limitSweep{} seconds, and their counts within \tptpLongTime{} minutes are
+read from the longest of these runs. Vampire has a finite model builder and E does not,
+so the not valid problems, which all have a finite countermodel, favour Vampire.
+A third tool, the model finder Mace4 \cite{mccune2010mace4}, only helps to build the
+problem sets (Section~\ref{subsec:design-task}) and is not one of the compared systems.
+
+The four models of Table~\ref{tab:lineup} are called through OpenRouter
+\cite{openrouter} with their default sampling and reasoning.
+Section~\ref{subsec:related-llms} explains the choice of Carbon, Kimi
+\cite{kimi2026k3} and Gemma \cite{google2026gemma4}. DeepSeek V4.1 Flash
+\cite{deepseek2026v4flash} is the smaller open model of the DeepSeek V4 release, and
+OpenRouter routes it to Fireworks.
+
+The reply of a model has an output limit. A reply may hold \maxOutputTokens{} tokens,
+or \tptpLimitLongTokens{} in the runs with the higher limit. The limit counts the
+reasoning that the model writes before its answer together with the answer itself. A
+model that reasons for too long therefore reaches the limit before the proof is
+complete, and the reply that is cut off is a failed attempt. The limit is needed
+because every output token costs money and time, so it bounds what one attempt can
+cost. It also decides which proofs are possible at all, since a proof longer than the
+limit cannot be written.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The four models of the experiment. Prices are US dollars per million input
+  and output tokens, as listed by OpenRouter on 10 November 2026 for the first three
+  models and on 5 December 2026 for DeepSeek V4.1 Flash \cite{openrouter}.}
+  \label{tab:lineup}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llllrr}
+    \hline
+    Model & Developer & Access & OpenRouter identifier & In & Out \\
+    \hline
+    Gemini 4 Carbon & Google   & closed       & \texttt{google/gemini-4-carbon}     & 2.00 & 10.00 \\
+    Kimi K3 & Moonshot AI & open weights & \texttt{moonshotai/kimi-k3}   & 1.50 & 7.50 \\
+    Gemma 4 31B         & Google     & open weights & \texttt{google/gemma-4-31b-it}               & 0.20 & 0.40 \\
+    DeepSeek V4.1 Flash & DeepSeek & open weights & \texttt{deepseek/deepseek-v4.1-flash-1017} & 0.15 & 0.60 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Each model runs in two modes. Verdict mode asks for the verdict and one sentence of
+reason. Proof mode asks for a proof or a countermodel, with the prompt of
+Fig~\ref{fig:prompt} in the appendix.
+
+Table~\ref{tab:metrics} lists the measures. Each answer of a system to a problem is right, wrong or missing. Verdict mode is not
+checked, so it can be wrong, and it is measured by accuracy, the share of all problems
+with a right verdict (Equation~\ref{eq:accuracy}). Proof mode and the provers are never
+wrong, because a prover answers only with a finished proof or countermodel and the
+checker accepts only a correct one. They are therefore measured by the number of
+problems solved within a time limit (Equation~\ref{eq:solved}). In the verdict
+tables a prover's accuracy is shown as 100 percent. A prover and a model are compared at the same time limit,
+\proverLimit{} seconds and \tptpLongTime{} minutes, with time
+counted from the first prompt or the start of the prover to the final answer. The time
+of a model also depends on how fast its provider serves it, so the base and tuned models
+are compared in tokens and attempts rather than seconds. Cost follows the prices of
+Table~\ref{tab:lineup}.
+
+The provers run on the VU MIF high-performance computing (HPC)\footnote{HPC: a shared
+cluster of servers for heavy computation.} cluster, on 48-core nodes with two Intel Xeon
+Gold 6252 processors each. Each prover process gets its own core, and many problems run
+in parallel, which makes the longest runs practical. The largest jobs, these long runs and the countermodel search for the near-miss
+twins of the training pool, are split over several nodes. The models run on their
+providers' servers through OpenRouter, and Fireworks trains and serves the fine-tuned
+model (Chapter~\ref{sec:fine-tuning}). The code, the problem sets and the logged runs of
+every experiment are in the repository of this work\footnote{\url{https://github.com/tkozakas/reas}}.
+
+\subsection{The checker}
+\label{subsec:design-checker}
+In proof mode the model answers with one JavaScript Object Notation
+(JSON)\footnote{JSON: a plain-text format for structured data.} object. It holds
+either the verdict valid and a block of Lean tactics, the commands that tell Lean how
+to take each proof step, or the verdict not valid and a countermodel. A countermodel
+is a small made-up world in which every premise holds and the conclusion fails.
+Table~\ref{tab:replies} shows both kinds for the Chevrolet premises of
+Table~\ref{tab:rendering}.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Two replies of the proof mode for the Chevrolet premises of
+  Table~\ref{tab:rendering}, a proof that the Astro is a van and a countermodel in
+  which the Lumina APV is not a van.}
+  \label{tab:replies}
+  \begin{tabular}{|p{0.95\linewidth}|}
+    \hline
+    Valid, with a proof \\
+    \hline
+\begin{lstlisting}[aboveskip=3pt,belowskip=0pt]
+{"verdict": "valid", "proof": "exact h2.right"}
+\end{lstlisting} \\
+    \hline
+    Not valid, with a countermodel \\
+    \hline
+\begin{lstlisting}[aboveskip=3pt,belowskip=0pt]
+{"verdict": "not_valid",
+ "countermodel": {
+   "domain": ["a", "b"],
+   "constants": {"k_luminaAPV": "a", "k_astro": "b"},
+   "predicates": {"Chevrolet": [["a"], ["b"]],
+                  "Car": [["a"]], "Van": [["b"]]}}}
+\end{lstlisting} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The checker handles an answer in these steps.
+
+\begin{enumerate}
+  \item A reply that is not a single JSON object is rejected.
+  \item A proof may use only simple step-by-step tactics. Automation such as
+  \texttt{simp} and the escape word \texttt{sorry} are forbidden.
+  \item Lean 4 \leanVersion{} \cite{demoura2021lean4} compiles the proof within
+  \checkTimeout{} seconds. No error means the proof is accepted.
+  \item Lean checks that a countermodel makes every premise true and the conclusion
+  false.
+  \item A rejected or cut-off answer goes back to the model, up to \maxAttempts{}
+  attempts in total.
+\end{enumerate}
+
+A retry is a new request, not a continued conversation. After a rejection it holds
+the original prompt, the last reply and the message of the checker, such as the Lean
+error or the name of a forbidden tactic. After a cut-off reply it holds the original
+prompt and a request to answer more briefly. Earlier attempts and the hidden reasoning
+of the model are not kept. Fig~\ref{fig:worked-example} in the appendix shows a proof
+rejected at the first attempt and accepted at the second.
+
+\subsection{Stages of the experiment}
+\label{subsec:design-runs}
+The experiment runs in the four stages of Table~\ref{tab:stages}. The proof mode
+skips the FOLIO set, because both provers solve every FOLIO problem
+(Section~\ref{subsec:results-atp}), apart from one run on its problems labelled
+unknown (Chapter~\ref{sec:unknown}).
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Stages of the experiment.}
+  \label{tab:stages}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.37\textwidth}|}
+    \hline
+    Stage & Who answers what & What it shows \\
+    \hline
+    1. Comparison & Vampire, E and the four models on FOLIO and TPTP, with the models
+    on TPTP at output limits of \maxOutputTokens{} and \tptpLimitLongTokens{} tokens & How
+    the models compare with the provers and how much the output limit matters
+    (Chapter~\ref{sec:results}) \\
+    \hline
+    2. Training & DeepSeek Flash on the training pool, then fine-tuned once on its
+    answers the checker accepted & Whether training on checked answers helps \\
+    \hline
+    3. Comparison again & The tuned model and DeepSeek Flash on TPTP at the lower
+    output limit, with DeepSeek Flash at the higher limit as a reference & How close
+    training for the lower limit gets to the higher limit
+    (Chapter~\ref{sec:fine-tuning}) \\
+    \hline
+    4. Unknown problems & Carbon, DeepSeek Flash and the tuned model in proof mode on
+    the unknown set, at both output limits & Whether a model answers a problem that no
+    prover has solved (Chapter~\ref{sec:unknown}) \\
+    \hline
+  \end{tabular}
+\end{table}
+

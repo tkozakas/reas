@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small,
+  every node/.append style={execute at begin node={\setstretch{1}}},
+  box/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.3cm, minimum height=1.0cm},
+  tool/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+    text width=2.6cm, minimum height=1.0cm, fill=black!4},
+  res/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=4.2cm, minimum height=0.8cm},
+  lbl/.style={font=\footnotesize, align=center},
+  row/.style={font=\small\bfseries, anchor=east}]
+  \node[box] (pf) {First-order formula};
+  \node[box, right=6mm of pf] (pt) {TPTP file};
+  \node[box, text width=3.4cm, right=6mm of pt] (pc) {Premises and the opposite of the conclusion, as clauses};
+  \node[tool, right=6mm of pc] (ps) {Derive new clauses by fixed rules};
+  \node[res, right=12mm of ps, yshift=11mm] (pv) {Contradiction found: valid};
+  \node[res, right=12mm of ps] (pn) {Countermodel found: not valid};
+  \node[res, right=12mm of ps, yshift=-11mm, dashed] (pl) {Time limit: no answer};
+  \draw[->] (pf) -- (pt);
+  \draw[->] (pt) -- (pc);
+  \draw[->] (pc) -- (ps);
+  \draw[->] (ps.east) -- (pv.west);
+  \draw[->] (ps.east) -- (pn.west);
+  \draw[->, dashed] (ps.east) -- (pl.west);
+  \draw[->] ([xshift=5mm]ps.north) .. controls +(0.3,0.9) and +(-0.3,0.9) .. node[lbl, above] {search continues} ([xshift=-5mm]ps.north);
+
+\end{tikzpicture}

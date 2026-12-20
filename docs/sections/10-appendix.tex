@@ -1,0 +1,83 @@
+% !TEX root = ../magistrinis.tex
+\sectionnonum{Appendix. System prompt}
+
+\begin{figure}[H]
+  \centering
+  \footnotesize
+\lstinputlisting{generated/listings/prompt_hybrid.txt}
+  \caption{The system prompt of the proof mode, as the code sends it.}
+  \label{fig:prompt}
+\end{figure}
+
+\sectionnonum{Appendix. Worked example}
+
+\begin{figure}[H]
+  \centering
+  \footnotesize
+\begin{lstlisting}[basicstyle=\leanmono\scriptsize]
+Problem SYN057+1 (TPTP rating 0.0, valid), Lean statement:
+theorem thm_SYN057_1 (U : Type) [Nonempty U]
+    (big_f big_g big_h big_i big_j : U → Prop)
+    (h1 : (∃ x1 : U, ((big_f x1) ∧ (¬ (big_g x1)))))
+    (h2 : (∀ x1 : U, ((big_f x1) → (big_h x1))))
+    (h3 : (∀ x1 : U, ((((big_j x1) ∧ (big_i x1))) → (big_f x1))))
+    (h4 : (((∃ x1 : U, ((big_h x1) ∧ (¬ (big_g x1))))) →
+      ((∀ x2 : U, ((big_i x2) → (¬ (big_h x2))))))) :
+    (∀ x1 : U, ((big_j x1) → (¬ (big_i x1)))) := by
+
+Attempt 1, verdict valid, proof (abbreviated):
+intros x hj hi
+obtain ⟨w, hfw, hngw⟩ := h1
+...
+have hnhx : ¬ big_h x := by
+  exact h4 hex x hi
+have hfx : big_f x := by
+  apply h3
+  constructor
+  exact hj
+  exact hi
+have hhx : big_h x := by
+  apply h2
+  exact hfx
+contradiction
+
+Checker: rejected, category type
+proof.lean:17:4: error: No goals to be solved
+
+Attempt 2, verdict valid, proof (abbreviated):
+intros x hj hi
+rcases h1 with ⟨w, hfw, hngw⟩
+...
+have hnhx : ¬ big_h x := by
+  exact h4 hex x hi
+have hjix : big_j x ∧ big_i x := by
+  constructor
+  · exact hj
+  · exact hi
+have hfx : big_f x := by
+  exact h3 x hjix
+have hhx : big_h x := by
+  exact h2 x hfx
+exact hnhx hhx
+
+Checker: accepted
+\end{lstlisting}
+  \caption{A formula of the TPTP suite on which Carbon was rejected at
+  the first attempt and accepted at the second. Lines cut for space are marked
+  with \texttt{...}. The text is copied from the stored run.}
+  \label{fig:worked-example}
+\end{figure}
+
+\sectionnonum{Appendix. Answers to the unknown status problems}
+
+Table~\ref{tab:unsettled-solved} lists every accepted answer to a TPTP problem with status Unknown, with the model, its output limit, the attempt that was accepted, the time and the cost.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Accepted answers to TPTP problems with status Unknown. Seconds run from the first prompt to the accepted answer. The output tokens are those of the accepted attempt, and the cost in US dollars covers all attempts up to it.}
+  \label{tab:unsettled-solved}
+  \input{generated/tables/unsettled_solved.tex}
+\end{table}
+
+Most answers were accepted after one or more rejected attempts, and most accepted replies are longer than \maxOutputTokens{} tokens, so they could not be written at the lower limit.

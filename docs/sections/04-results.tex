@@ -1,0 +1,258 @@
+% !TEX root = ../magistrinis.tex
+\section{Results}
+\label{sec:results}
+
+This chapter compares the provers and the four models as they are, first on the FOLIO set and then on the TPTP suite.
+
+\pgfplotsset{
+  resplot/.style={
+    width=\linewidth, height=6cm, grid=major, grid style={gray!25},
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=none, fill=none},
+    unbounded coords=jump, every axis plot/.append style={thick}
+  },
+  vampirestyle/.style={blue!70!black, mark=square*},
+  estyle/.style={violet!80!black, mark=triangle*, dashed},
+  carbonstyle/.style={red!75!black, mark=*},
+  kimistyle/.style={magenta!80!black, mark=diamond*},
+  gemmastyle/.style={orange!90!black, mark=o},
+  flashstyle/.style={cyan!70!black, mark=pentagon*, dashed},
+  heatmap/.style={
+    enlargelimits=false, axis on top, tick style={draw=none}, y dir=reverse,
+    tick label style={font=\scriptsize}, colorbar, colorbar style={width=3mm, tick label style={font=\scriptsize}},
+    every node near coord/.append style={font=\tiny, anchor=center, text=black}
+  },
+}
+
+\subsection{FOLIO verdict}
+\label{subsec:results-atp}
+The FOLIO set was checked against Vampire, so the first question is whether it can still tell the systems apart. Table~\ref{tab:folio} counts the right, wrong and missing answers of every system on it, with the models in verdict mode.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{FOLIO, \nSampled{} problems, models in verdict mode. No answer means an unreadable reply.}
+  \label{tab:folio}
+  \input{generated/tables/verdict.tex}
+\end{table}
+
+The FOLIO build already showed that the human annotations need checking, since the answer of Vampire disagrees with the label of \nDisagree{} of the \nParsed{} readable examples (Table~\ref{tab:dataset}). The checked set is easy. Vampire solves all \nSampled{} problems in a median of \vampireMedian{} seconds and E in \eproverMedian{} seconds, which follows from the build, since only examples whose label Vampire confirms were kept. In verdict mode Carbon, Kimi and DeepSeek Flash answer almost all of them correctly, and Gemma answers \gemmaVerdictAccuracy{} percent correctly. The set separates the systems too little, so the comparison moves to TPTP.
+
+\subsection{TPTP overview}
+\label{subsec:results-systems}
+The models are first asked only for the verdict, as in most earlier studies, and then asked to prove it. Verdict mode shows how often a model names the right answer when nothing checks it. Table~\ref{tab:tptp-verdict} counts the right, wrong and missing answers of each model in verdict mode, next to the provers for reference.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{TPTP verdict mode, \tptpSelected{} problems, with the provers at \proverLimit{} seconds per problem for reference. Time and cost are per solved problem.}
+  \label{tab:tptp-verdict}
+  \input{generated/tables/tptp_verdict.tex}
+\end{table}
+
+Carbon and Kimi answer almost every problem, and every model answers more problems in verdict mode than in proof mode. The verdicts are not checked, so some are wrong. The worst mistake is calling a not valid problem valid, which the checker would always reject in proof mode. At the lower limit the count of such answers is \tptpCarbonVerdictFalseValid{} for Carbon, \tptpKimiVerdictFalseValid{} for Kimi, \tptpGemmaVerdictFalseValid{} for Gemma and \tptpFlashVerdictFalseValid{} for DeepSeek Flash.
+
+Proof mode is the part this work adds. A model must back its verdict with a Lean proof or a countermodel, and the checker accepts only a correct one, so the proof mode is never wrong, like a prover. A prover and a model only compare fairly at the same time limit, so Table~\ref{tab:proof} counts the problems each system solves within \proverLimit{} seconds and within \tptpLongTime{} minutes, about the longest a model needs.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{TPTP proof mode, \tptpSelected{} problems solved within each time. Time and cost are per solved problem.}
+  \label{tab:proof}
+  \input{generated/tables/tptp_proof.tex}
+\end{table}
+
+Within \proverLimit{} seconds every model solves fewer problems than both provers. The provers answer most problems within a second, while a model needs minutes. More time does not slow Vampire down, but it barely helps it either. Its search finishes quickly on the problems it can solve and does not finish on the rest, so it goes from \tptpVampireSolved{} solved problems within \proverLimit{} seconds to \tptpRaceVampireLong{} within \tptpLongTime{} minutes. A model is slower on every problem, but it keeps solving new ones as the time grows. With \tptpLongTime{} minutes and the higher output limit Carbon therefore solves more problems than Vampire, \tptpLimitCarbonLongWithin{} against \tptpRaceVampireLong{}, although it needs far more time for each of them, and Kimi solves slightly fewer. The check costs the models answers, since each solves fewer problems in proof mode than it names correctly in verdict mode. A right verdict counts in proof mode only with a proof or countermodel that passes. Verdict mode is also faster and several times cheaper, because it writes no proof, and among the models that solve a useful share DeepSeek Flash is the cheapest per solved problem.
+
+The valid problems give the fairest view of proving, because the finite model builder of Vampire favours it on the not valid problems (Section~\ref{subsec:design-models}). Within \tptpLongTime{} minutes Vampire proves \tptpVampireValidSolved{} of the \tptpSelectedValid{} valid problems and E \tptpEproverValidSolved{}. At the lower limit and in the same time Carbon proves \tptpCarbonHybridValidSolved{}, Kimi \tptpKimiHybridValidSolved{}, DeepSeek Flash \tptpFlashHybridValidSolved{} and Gemma \tptpGemmaHybridValidSolved{}, so on proofs alone Carbon and Kimi are level with Vampire.
+
+\subsection{Why answers fail}
+\label{subsec:results-rejections}
+\label{subsec:results-higher-limit}
+A proof mode answer can fail in two ways. The reply can stop at the output limit before the proof is complete, or the checker can reject the proof or the countermodel. Fig~\ref{fig:rejections} counts the rejected attempts by reason at both output limits.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=1 by 2, vertical sep=1.1cm, xticklabels at=edge bottom}, resplot, width=\linewidth, height=5cm, symbolic x coords={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified,countermodel_shape}, xtick={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified}, xticklabels={no JSON,cut off,forbidden tactic,syntax error,goals left,type error,Lean timeout,bad countermodel format,not falsified}, xmax=not_falsified, x tick label style={rotate=40, anchor=east, font=\scriptsize}, ylabel={Rejected attempts}, ymin=0, ymax=\tptpRejectionsMax, enlarge x limits=0.08, enlarge y limits={upper, value=0.1}, title style={font=\small, yshift=-1ex}]
+      \nextgroupplot[ybar, bar width=5pt, title={\tptpLimitShortTokens{} tokens}, legend pos=north east, legend style={draw=none, fill=white}, area legend]
+      \addplot[fill=red!75!black, draw=none] table[x=category, y=Carbon] {generated/plots/tptp_rejections.dat};
+      \addlegendentry{Carbon}
+      \addplot[fill=magenta!80!black, draw=none] table[x=category, y=Kimi] {generated/plots/tptp_rejections.dat};
+      \addlegendentry{Kimi}
+      \addplot[fill=orange!90!black, draw=none] table[x=category, y=Gemma] {generated/plots/tptp_rejections.dat};
+      \addlegendentry{Gemma}
+      \addplot[fill=cyan!70!black, draw=none] table[x=category, y=Flash] {generated/plots/tptp_rejections.dat};
+      \addlegendentry{DeepSeek Flash}
+      \nextgroupplot[ybar, bar width=5pt, title={\tptpLimitLongTokens{} tokens}]
+      \addplot[fill=red!75!black, draw=none] table[x=category, y=Carbon] {generated/plots/tptp_rejections_long.dat};
+      \addplot[fill=magenta!80!black, draw=none] table[x=category, y=Kimi] {generated/plots/tptp_rejections_long.dat};
+      \addplot[fill=orange!90!black, draw=none] table[x=category, y=Gemma] {generated/plots/tptp_rejections_long.dat};
+      \addplot[fill=cyan!70!black, draw=none] table[x=category, y=Flash] {generated/plots/tptp_rejections_long.dat};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Rejected proof mode attempts by reason. Cut off replies never reach the checker. Not falsified is a countermodel that does not make the formula false.}
+  \label{fig:rejections}
+\end{figure}
+
+At the lower limit the most common reason for Carbon, Kimi and DeepSeek Flash is a reply cut off at the limit. Such a reply never reaches the checker. At the higher limit about half as many replies of Carbon and Kimi are cut off, and all three solve more problems (Fig~\ref{fig:rejections} and Table~\ref{tab:proof}). On part of the problems these models therefore did not lack a proof, but the proof did not fit in the limit. DeepSeek Flash is cut off most often at both limits and gains the most.
+
+The longer replies that now reach the checker bring other errors. Kimi gets more forbidden tactics and type errors, and DeepSeek Flash more forbidden tactics.
+
+Gemma fails in a different way. It is rarely cut off, and most of its replies are rejected because they are not a single JSON object, followed by countermodels that do not make the formula false and syntax errors. These reasons barely change with the limit, so a higher limit does not help it.
+
+The other sections of this chapter use the lower limit of \maxOutputTokens{} tokens.
+
+\subsection{Time and attempts}
+\label{subsec:results-limit}
+A model needs time to answer and may retry after a rejection, so how many problems it solves depends on the time allowed and on the number of attempts. Fig~\ref{fig:time-limit} gives the share of problems solved within each time limit, and Fig~\ref{fig:attempts} the share solved after each attempt of the proof mode. Here a problem counts once it has a checked answer, so a curve rises with time only because more problems get answered, not because answers become more correct.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[resplot, width=\linewidth, height=5.2cm, xmode=log, xlabel={Time allowed per problem (seconds)}, ylabel={Problems solved (percent)}, ymin=0, ymax=100, legend columns=2, legend style={at={(0.5,-0.3)}, anchor=north}]
+        \draw[gray, dashed, thin] (axis cs:\proverLimit,0) -- (axis cs:\proverLimit,100) node[pos=0.92, left, font=\scriptsize] {\proverLimit{} s};
+        \addplot[vampirestyle, unbounded coords=discard] table[x=limit, y=Vampire] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{Vampire}
+        \addplot[estyle, unbounded coords=discard] table[x=limit, y=E] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{E}
+        \addplot[carbonstyle] table[x=limit, y=Carbon] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{Carbon}
+        \addplot[kimistyle] table[x=limit, y=Kimi] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{Kimi}
+        \addplot[gemmastyle] table[x=limit, y=Gemma] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{Gemma}
+        \addplot[flashstyle] table[x=limit, y=Flash] {generated/plots/tptp_limit_sweep.dat};
+        \addlegendentry{DeepSeek Flash}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Share of the \tptpSelected{} TPTP problems solved within each time limit, with the models in proof mode. The dashed line marks \proverLimit{} seconds.}
+    \label{fig:time-limit}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[resplot, width=\linewidth, height=5.2cm, ymin=0, ymax=100, xlabel={Attempts allowed}, ylabel={Problems solved (percent)}, xtick={1,2,3,4,5}, legend columns=2, legend style={at={(0.5,-0.3)}, anchor=north}]
+        \addplot[carbonstyle] table[x=attempt, y=Carbon] {generated/plots/tptp_attempts.dat};
+        \addlegendentry{Carbon}
+        \addplot[kimistyle] table[x=attempt, y=Kimi] {generated/plots/tptp_attempts.dat};
+        \addlegendentry{Kimi}
+        \addplot[gemmastyle] table[x=attempt, y=Gemma] {generated/plots/tptp_attempts.dat};
+        \addlegendentry{Gemma}
+        \addplot[flashstyle] table[x=attempt, y=Flash] {generated/plots/tptp_attempts.dat};
+        \addlegendentry{DeepSeek Flash}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Share of the \tptpSelected{} TPTP problems solved in proof mode when a model gets at most the given number of attempts.}
+    \label{fig:attempts}
+  \end{minipage}
+\end{figure}
+
+Vampire solves most of its problems within one second. In proof mode the models solve nothing within a second, and they need several hundred seconds before they have solved as many problems as they solve in the end.
+
+Retries help every model, Kimi the most. A retry after a rejection shows the model its last reply and the message of the checker, so the model can fix one concrete fault instead of starting again. A retry after a cut-off reply only asks for a shorter answer. What the retries fix differs between the models. For Carbon most problems solved on a retry follow a cut-off reply, so a shorter answer is enough. For Kimi most follow a rejected proof, mostly one with a forbidden tactic, which the message names, so the model can replace it. The successful retries of Gemma mostly repair a reply that was not a single JSON object. The second attempt adds the most for every model, and later attempts add less.
+
+\subsection{Difficulty}
+\label{subsec:results-difficulty}
+Problems of different rating may suit different systems. Fig~\ref{fig:band-solve} gives the number of problems each system solves in each rating band within \tptpLongTime{} minutes.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[heatmap, width=0.86\linewidth, height=5.5cm, colorbar=false,
+      colormap={solved}{rgb255(0cm)=(247,251,255); rgb255(1cm)=(107,174,214); rgb255(2cm)=(8,69,148)},
+      point meta min=0, point meta max=100, every node near coord/.append style={font=\scriptsize},
+      xtick={0,...,\bandMatrixLastX}, ytick={0,...,\tptpBandMatrixLastY},
+      xticklabels/.expand once=\bandMatrixBands, yticklabels/.expand once=\tptpBandMatrixRows,
+      xlabel={TPTP rating band}, x tick label style={rotate=0},
+      visualization depends on={value \thisrow{label} \as \celllabel},
+      visualization depends on={value \thisrow{dark} \as \celldark},
+      nodes near coords={\ifnum\celldark=1 \textcolor{white}{\celllabel}\else\celllabel\fi}]
+      \addplot[matrix plot*, mesh/cols=\bandMatrixCols, point meta=explicit] table[x=x, y=y, meta=value] {generated/plots/tptp_band_matrix.dat};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Problems solved per rating band within \tptpLongTime{} minutes, models in proof mode, out of \tptpBandZeroZeroSelected{} in each band.}
+  \label{fig:band-solve}
+\end{figure}
+
+Carbon stays close to Vampire in most bands, falls behind by more than one problem in bands 0.1, 0.6 and 1.0 and passes it in band 0.9. Band 1.0 is the hardest for Vampire, Carbon, Kimi and DeepSeek Flash. A band holds only \tptpBandZeroZeroSelected{} problems, so the counts in one band differ by few problems.
+
+The solved count per band says nothing about speed. Fig~\ref{fig:band-time} gives the median time to a solved problem in each band, for the provers and the models in proof mode.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[resplot, width=0.86\linewidth, height=5.5cm, ymode=log, xlabel={TPTP rating band}, ylabel={Median seconds per solved problem}, xtick={0,0.1,...,1.0}, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1}, legend columns=3, legend style={at={(0.5,-0.28)}, anchor=north}]
+      \addplot[vampirestyle] table[x=band, y=Vampire] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{Vampire}
+      \addplot[estyle] table[x=band, y=E] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{E}
+      \addplot[carbonstyle] table[x=band, y=Carbon] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{Carbon}
+      \addplot[kimistyle] table[x=band, y=Kimi] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{Kimi}
+      \addplot[gemmastyle] table[x=band, y=Gemma] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{Gemma}
+      \addplot[flashstyle] table[x=band, y=Flash] {generated/plots/tptp_band_time.dat};
+      \addlegendentry{DeepSeek Flash}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Median seconds per problem solved within \tptpLongTime{} minutes in each rating band, models in proof mode. A gap means nothing solved.}
+  \label{fig:band-time}
+\end{figure}
+
+The gap in speed holds in every band. Vampire needs under a second for the problems it solves, while a model needs from tens of seconds to a few minutes. The gap does not shrink in the hard bands, where Carbon solves about as much as Vampire, so a model matches the prover there only by spending far more time.
+
+The next question is whether the models solve problems that the provers miss. Table~\ref{tab:overlap} lists who solved the problems in each band.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Who solved the problems of each band within \tptpLongTime{} minutes, models in proof mode.}
+  \label{tab:overlap}
+  \input{generated/tables/tptp_overlap.tex}
+\end{table}
+
+Within \tptpLongTime{} minutes the models solve \tptpHybridsOnly{} problems that no prover solved, all in bands \tptpRaceFirstBands{}.
+
+\subsection{Best combination}
+\label{subsec:results-portfolio}
+A prover and a model may solve different problems, so they can be run together. Table~\ref{tab:portfolio} gives a race between systems. All members start on every problem at once, and the first verified answer is used, either a prover's answer or a model answer that the checker accepted. The race was computed from the times logged in the separate runs of each system. This assumes that each member runs on its own hardware and that a model request is billed up to the moment it is stopped. Every member gets the same time per problem, either \proverLimit{} seconds or \tptpLongTime{} minutes, so the table shows how many problems each combination solves under each limit.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Systems racing on the \tptpSelected{} TPTP problems with the same time per problem for every member. The first checked answer counts, and model first counts the problems a model answered before any prover. The mean time per solved problem and the model cost in US dollars are for \tptpLongTime{} minutes.}
+  \label{tab:portfolio}
+  \input{generated/tables/tptp_portfolio.tex}
+\end{table}
+
+Within \proverLimit{} seconds the models add almost nothing. The two provers together solve \tptpProversSolvedShort{} problems and all systems together \tptpAllSolvedShort{}.
+
+With \tptpLongTime{} minutes the models add problems. The two provers solve \tptpProversSolvedLong{}, and Carbon raises this to \tptpProversWithCarbonSolvedLong{}, Kimi to \tptpProversWithKimiSolvedLong{} and DeepSeek Flash to \tptpProversWithFlashSolvedLong{}. Gemma adds none, and Carbon alone adds every problem that the four models add. A model next to Vampire alone does less, since Vampire and Carbon solve \tptpVampireWithCarbonSolvedLong{}.
+
+A model answers first only on problems that the provers miss, so it never answers a problem faster than a prover. These problems take the model minutes, so the mean time rises when a model joins the race. DeepSeek Flash adds \tptpProversWithFlashByModelLong{} problems for \tptpProversWithFlashCostLong{} US dollars of model cost, and Carbon adds \tptpProversWithCarbonByModelLong{} for \tptpProversWithCarbonCostLong{} US dollars. Table~\ref{tab:first-bands} shows in which rating bands these problems lie, for each model racing with both provers.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Problems that a model answered before Vampire and E, by rating band, when the model races with both provers. The bands are counted within \tptpLongTime{} minutes. Bands without such a problem are left out.}
+  \label{tab:first-bands}
+  \input{generated/tables/tptp_first_bands.tex}
+\end{table}
+
+Every problem that a model answers first lies in bands \tptpRaceFirstBands{}, where the provers run out of time. On easier problems a prover always answers first.
+
+\subsection{Summary}
+\label{subsec:results-summary}
+\label{subsec:ft-candidate}
+At the lower output limit Carbon, Kimi and DeepSeek Flash solve more problems than E and fewer than Vampire, and every model is slower than both provers. No answer of the proof mode is wrong. The checker accepted \tptpProofAccepted{} answers over all proof mode runs on the suite, and \tptpProofAcceptedWrong{} of them disagree with the known answer of the problem.
+
+The models do not replace a prover, but they add to one, because they solve some hard problems that no prover solves. In verdict mode they answer more problems, but the answers are unchecked, and some call a problem valid when it is not.
+
+One way to make a model better at this task is to fine-tune it on its own answers that the checker accepted. A good candidate for that is DeepSeek Flash, for three reasons. The first is that its limit is the output length and not missing knowledge. It is cut off most often and gains the most from the higher output limit (Fig~\ref{fig:rejections} and Table~\ref{tab:proof}), so shorter proofs would help it most. The second is its cost. It has the lowest cost per solved problem among the models that solve a useful share of the problems (Table~\ref{tab:proof}). The third is the licence. The weights of DeepSeek Flash are open under the MIT licence, which allows training on the model and using its outputs as training data. DeepSeek Flash is also cheap to train and to run. It has 284 billion parameters, but only 13 billion of them are active for each token \cite{deepseek2026v4flash}.
+
+The other models are less suitable. Carbon is closed, so it cannot be fine-tuned. Kimi solves more problems, but its cost per solved problem is several times higher, so making the training data and evaluating the model would cost more. Gemma is cheap, but it solves few problems at either limit, so neither a higher limit nor shorter proofs would help it.

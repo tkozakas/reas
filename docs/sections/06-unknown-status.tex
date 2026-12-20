@@ -1,0 +1,42 @@
+% !TEX root = ../magistrinis.tex
+\section{Unknown status problems}
+\label{sec:unknown}
+
+Both datasets use the word Unknown, but with different meanings. In FOLIO the label Unknown means that the conclusion neither follows from the premises nor contradicts them, so the answer is known. Both provers and all models except Gemma answer all \folioUnknown{} such problems of the FOLIO set correctly. For Vampire this follows from the build of the set, which keeps only examples where Vampire agrees with the label (Section~\ref{subsec:results-atp}), and the verdicts of the models are unchecked. In proof mode Carbon and DeepSeek Flash therefore also give a countermodel for each of these problems, and Lean accepts \folioUnknownCarbonProved{} and \folioUnknownBaseProved{} of them.
+
+In TPTP the status Unknown or Open means that nobody has established the answer. The size limits of the suite leave \unsettledSelected{} of the \unsettledLibrary{} such first-order problems. All are rated 1.0, which means that no prover in the TPTP ratings solved them within the time limit of those ratings. A longer run could in principle still solve one. Table~\ref{tab:unsettled} counts those that a model solves in proof mode.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{TPTP problems with status Unknown or Open that each model solved at each output limit, out of \unsettledSelected{}.}
+  \label{tab:unsettled}
+  \input{generated/tables/unsettled.tex}
+\end{table}
+
+Only Carbon solves any of them, \unsettledCarbonLongSolved{} problems at \tptpLimitLongTokens{} tokens, which Table~\ref{tab:unsettled-solved} in the appendix lists. DeepSeek Flash and the tuned model solve none at either limit. Lean accepts each answer as a proof, so each conclusion does follow from its axioms. The proofs do not prove the geometry, however. Each shows that the axioms of these problems, as TPTP writes them, contradict each other, and from contradictory axioms every conclusion follows. The \unsettledCarbonLongSolved{} proofs are therefore one finding. The same argument settles all \unsettledGeometry{} problems of the set that use these axioms, and no model solves a problem outside this group.
+
+TPTP lists these axioms as consistent, so the finding was checked. Lean accepts a proof of the contradiction from the axioms alone, and Vampire confirms it on the original TPTP file when it is given the main steps of the proof. The cause lies in how TPTP writes the axioms. In the paper they come from, two curves without a common point have no sum \cite{eschenbach1999trajectories}. TPTP writes the sum as a function, so every two curves have a sum, and the proof uses the sum of two curves without a common point. The error is therefore in the TPTP version of the axioms and not in the paper. On 20 December 2026 the current TPTP release still listed the problems as Unknown, and its archive of prover results held no proof for any of them \cite{sutcliffe2017tptp}. The model therefore appears to have found an error in the problems that no prover found, which the maintainers of TPTP have yet to confirm. No proof of these problems is public, so Carbon cannot have recalled the answer from its training data. Fig~\ref{fig:unsettled-rejections} shows why the other attempts failed.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=1 by 2, vertical sep=1.1cm, xticklabels at=edge bottom}, resplot, width=\linewidth, height=4.5cm, symbolic x coords={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified,countermodel_shape}, xtick={json,truncated,whitelist,syntax,unsolved,type,timeout,schema,not_falsified}, xticklabels={no JSON,cut off,forbidden tactic,syntax error,goals left,type error,Lean timeout,bad countermodel format,not falsified}, xmax=not_falsified, x tick label style={rotate=40, anchor=east, font=\scriptsize}, ylabel={Rejected attempts}, ymin=0, ymax=\unsettledRejectionsMax, enlarge x limits=0.08, enlarge y limits={upper, value=0.1}, title style={font=\small, yshift=-1ex}]
+      \nextgroupplot[ybar, bar width=5pt, title={\maxOutputTokens{} tokens}, legend pos=north east, legend style={draw=none, fill=white}, area legend]
+      \addplot[fill=red!75!black, draw=none] table[x=category, y=Carbon] {generated/plots/unsettled_rejections.dat};
+      \addlegendentry{Carbon}
+      \addplot[fill=cyan!70!black, draw=none] table[x=category, y=Base] {generated/plots/unsettled_rejections.dat};
+      \addlegendentry{DeepSeek Flash}
+      \addplot[fill=orange!85!black, draw=none] table[x=category, y=Tuned] {generated/plots/unsettled_rejections.dat};
+      \addlegendentry{Tuned model}
+      \nextgroupplot[ybar, bar width=5pt, title={\tptpLimitLongTokens{} tokens}]
+      \addplot[fill=red!75!black, draw=none] table[x=category, y=Carbon] {generated/plots/unsettled_rejections_long.dat};
+      \addplot[fill=cyan!70!black, draw=none] table[x=category, y=Base] {generated/plots/unsettled_rejections_long.dat};
+      \addplot[fill=orange!85!black, draw=none] table[x=category, y=Tuned] {generated/plots/unsettled_rejections_long.dat};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Rejected proof mode attempts on the \unsettledSelected{} problems by reason, at both output limits.}
+  \label{fig:unsettled-rejections}
+\end{figure}
+
+At \maxOutputTokens{} tokens almost every attempt is cut off at the output limit. At \tptpLimitLongTokens{} tokens fewer attempts are cut off, and the complete replies of DeepSeek Flash and the tuned model are rejected instead, mostly for a forbidden tactic or a countermodel that does not make the formula false. The output limit is therefore the first obstacle on these problems as well. Even at \tptpLimitLongTokens{} tokens \unsettledCarbonLongCutAttempts{} of the \unsettledCarbonLongAttempts{} attempts of Carbon are cut off, and both limits are far below the hundreds of thousands of output tokens that OpenRouter lists for Carbon and DeepSeek Flash \cite{openrouter}. A higher limit may therefore let the models solve more of these problems.

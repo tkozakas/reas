@@ -1,0 +1,279 @@
+% !TEX root = ../magistrinis.tex
+\section{Related work}
+
+\subsection{History of reasoning}
+
+Machine reasoning grew along two traditions. The first is symbolic. In 1965, Robinson described the resolution principle, a single mechanical rule that a computer can apply again and again to prove statements in formal logic \cite{robinson1965machine}. It became the base of automated theorem proving. Every step follows a stated rule, so the reasoning can be replayed and checked. Fig~\ref{fig:resolution} shows a small example. Every man is mortal and Socrates is a man, so the goal is that Socrates is mortal. The method adds the negation of the goal and joins clauses that hold a statement and its negation until the empty clause appears, which proves the goal. The weakness appears when the input is not already in formal logic. A person must first translate everyday language into symbols by hand, so symbolic systems are brittle when knowledge is incomplete.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    cl/.style={draw, rounded corners, inner sep=4pt, font=\small},
+    sub/.style={font=\footnotesize},
+    line/.style={-}]
+    \node[cl] (a) at (0,2)     {$\lnot \mathit{Man}(x) \lor \mathit{Mortal}(x)$};
+    \node[cl] (b) at (5.0,2)   {$\mathit{Man}(\mathit{socrates})$};
+    \node[cl] (c) at (8.4,2)   {$\lnot \mathit{Mortal}(\mathit{socrates})$};
+    \node[cl] (d) at (2.5,0.5) {$\mathit{Mortal}(\mathit{socrates})$};
+    \node[cl] (e) at (5.2,-1.0) {$\square$};
+    \draw[line] (a) to (d);
+    \draw[line] (b) to (d);
+    \draw[line] (d) to (e);
+    \draw[line] (c) to (e);
+    \node[sub] at (3.6,1.3) {$x \mapsto \mathit{socrates}$};
+  \end{tikzpicture}
+  \caption{A resolution proof that Socrates is mortal, in the style of Robinson's
+  resolution principle \cite{robinson1965machine}. Resolving the first two clauses,
+  with $x$ set to socrates, derives that Socrates is mortal. Resolving that result
+  with the negated goal leaves the empty clause $\square$.}
+  \label{fig:resolution}
+\end{figure}
+
+The second tradition learns from examples instead of following written rules. In 1958, Rosenblatt described the perceptron, an early artificial neural network that adjusted its own weights from data \cite{rosenblatt1958perceptron}. Fig~\ref{fig:mlp} shows the layered form these networks later took, where each layer feeds the next. Networks accept messy, natural input that symbolic systems cannot handle. Their weakness is the opposite of the symbolic one. Their internal steps are hard to read, and they can give a fluent answer that is confidently wrong.
+
+Transformers brought the two strengths together in one model that reads language. Vaswani and colleagues introduced the transformer, an architecture that learns which parts of the input to focus on and trains well on very large amounts of text \cite{vaswani2017attention}. Fig~\ref{fig:transformer} shows its design, an encoder on the left that reads the input and a decoder on the right that produces the output. Brown and colleagues trained one on a large body of text and built GPT-3, a large language model that handled many language tasks from a few examples in the prompt \cite{brown2020language}. These models belong to the neural tradition, so a reply reads well but is not guaranteed to be sound. Neural systems are flexible but unreliable, and symbolic systems are exact but rigid. Logical reasoning needs both.
+
+A language model does not work on whole words. It splits text into tokens, short pieces such as a word, a part of a word or a single symbol, and it writes its reply one token at a time, choosing each from the text so far \cite{vaswani2017attention}. The length of a prompt or of a reply is therefore counted in tokens, and so is its price.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.54\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/MLP.png}
+    \caption{A multi-layer perceptron, the layered form of an artificial neural
+    network. Each node combines the outputs of the previous layer and passes the
+    result to the next one.}
+    \label{fig:mlp}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/transformer.png}
+    \caption{The transformer architecture, adapted from Vaswani and colleagues
+    \cite{vaswani2017attention}. The encoder on the left turns the input into a set
+    of vectors, and the decoder on the right uses them to produce the output one
+    token at a time. Each block is stacked $N$ times.}
+    \label{fig:transformer}
+  \end{minipage}
+\end{figure}
+
+\subsection{Language models today}
+\label{subsec:related-llms}
+
+GPT-3 showed that one large model could handle many language tasks, and later work mostly made the models bigger. Builders now offer such models as ready-made systems that a user calls through an interface. Three companies lead the field. Anthropic offers Claude Fable 5.2, OpenAI offers GPT-6 Astra, and Google offers Gemini 4 Carbon \cite{google2026carbon}. The leading model changes within weeks. Each company reports that its model scores near the top of broad exams, coding tasks and reasoning tests, but these figures come from the companies themselves and can favour the home model.
+
+Public leaderboards give a more neutral view. Arena shows a user the replies of two anonymous models to the same prompt and asks for the better one, and the pooled votes give each model an Elo-style score \cite{arena2026leaderboard}. This records which reply a person prefers, so it measures helpfulness more than correct reasoning. The Artificial Analysis Intelligence Index combines several harder reasoning, coding and knowledge benchmarks into one score \cite{artificialanalysis}. In the snapshots of 9 and 10 November 2026 Carbon ranked at or near the top of both boards. The best open-weights entry, Kimi, ranks above GPT-6 Astra on Arena but well behind the leaders of the Index, and neither board names one leader, so a ranking alone does not settle which models to study.
+
+Table~\ref{tab:leaderboards} gives both boards for the leading models.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Two leaderboards. The Arena score is an Elo-style rating from blind human votes, from a snapshot dated 9 November 2026 and read on 10 November 2026, shown with the interval the board reports \cite{arena2026leaderboard}. The Intelligence Index runs from 0 to 100 and comes from the live leaderboard on 10 November 2026 \cite{artificialanalysis}. For each model the highest-scoring variant is used. The Arena column uses Kimi K3 and the index column Kimi K3.1 Pro.}
+  \label{tab:leaderboards}
+  \begin{tabular}{lllrr}
+    \hline
+    Model & Developer & Access & Arena score & Intelligence Index \\
+    \hline
+    Gemini 4 Carbon & Google    & closed       & $1526 \pm 10$ & 60 \\
+    Gemini 4 Argon  & Google    & closed       & $1522 \pm 5$  & 50 \\
+    Claude Opus 5.5 & Anthropic & closed       & $1506 \pm 6$  & 59 \\
+    Claude Fable    & Anthropic & closed       & $1503 \pm 6$  & 65 \\
+    Kimi            & Moonshot  & open weights & $1487 \pm 4$  & 46 \\
+    GPT-6 Astra     & OpenAI    & closed       & $1474 \pm 6$  & 57 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+This work checks every answer with a proof checker, which rejects wrong answers whatever their source, so what counts is how many formulas get a verified answer, how fast and at what cost. A cheaper model with a similar verified share removes the reason to pay for the flagship, so the selection spans the price range. Carbon stands for the closed frontier. Kimi K3 \cite{kimi2026k3} and Gemma 4 31B \cite{google2026gemma4} stand for the open side, where open weights let anyone run the same model again. A mixture-of-experts model routes each token to a few expert sub-networks, so it holds many parameters and runs a small share of them for each token, and a frontier-scale open model can run at the cost of a smaller one \cite{deepseek2026v4flash}. On 10 November 2026 OpenRouter listed Claude Fable 5.2 at 8 and 40 US dollars per million input and output tokens and GPT-6 Astra at 10 and 50 \cite{openrouter}. Carbon costs a quarter of Fable 5.2 per output token, and the two open models cost less than Carbon (Table~\ref{tab:lineup}).
+
+\subsection{Validity and datasets}
+\label{subsec:validity}
+A formula is valid when it is true in every possible interpretation, whatever its predicates mean \cite{fitting1996fol}. A proof shows that a formula is valid. A countermodel, a small interpretation in which the formula is false, shows that it is not. A conclusion follows from premises exactly when the formula \enquote{premises imply conclusion} is valid.
+
+Datasets in this field label a conclusion true when it follows from the premises, false when its negation follows, and unknown when neither does \cite{liu2025logical}.
+
+FOLIO is such a dataset. It has 1,435 examples written and checked by experts, each in plain English and in first-order logic with a label \cite{folio_dataset}. Table~\ref{tab:folioexample} shows one of its stories, a set of premises with three conclusions. Pan and colleagues use five logical reasoning datasets (Table~\ref{tab:datasets}), and FOLIO is the only one that states every example in first-order logic next to the English text \cite{pan2023logiclm}.
+
+Han and colleagues report answer correctness on FOLIO for fine-tuned models, prompted models and systems that use a solver (Table~\ref{tab:folio-literature}) \cite{folio_dataset}. Prompts that ask for intermediate reasoning lift GPT-4 a little. The two systems that let GPT-4 translate the premises for a solver score highest, Logic-LM \cite{pan2023logiclm} and LINC \cite{olausson2023linc}, and none of the results passes 80 percent.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{A worked example from FOLIO, with premises in natural language and in first-order logic and three candidate conclusions. Adapted from Han and colleagues \cite{folio_dataset}.}
+  \label{tab:folioexample}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{0.27\linewidth}|>{\raggedright\arraybackslash}p{0.31\linewidth}|>{\raggedright\arraybackslash}p{0.22\linewidth}|l|}
+    \hline
+    Premises (English) & Premises (FOL) & Conclusion & Label \\
+    \hline
+    The Lumina APV is produced by Chevrolet. &
+    $\mathrm{Chevrolet}(\mathrm{luminaAPV})$ &
+    The Astro is a van. & True \\[2pt] \hline
+    The Astro is a van produced by Chevrolet. &
+    $\mathrm{Chevrolet}(\mathrm{astro}) \land \mathrm{Van}(\mathrm{astro})$ &
+    The Astro is a car. & False \\[2pt] \hline
+    Vehicles produced by Chevrolet are either cars or vans. &
+    $\forall x\,(\mathrm{Chevrolet}(x) \to \mathrm{Car}(x) \oplus \mathrm{Van}(x))$ &
+    The Lumina APV is a van. & Unknown \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Answer correctness on FOLIO, where each conclusion is labelled true, false or unknown. Model sizes are shown where the developer discloses them. CoT is chain-of-thought prompting, SC is self-consistency and ToT is tree-of-thought prompting. The logic-specific methods use GPT-4 to translate the premises and a solver to decide the label. Adapted from Han and colleagues \cite{folio_dataset}.}
+  \label{tab:folio-literature}
+  \begin{tabular}{l l r}
+    \hline
+    Model & Size & Accuracy (\%) \\
+    \hline
+    Majority baseline & & 38.5 \\
+    Random baseline   & & 33.3 \\[4pt]
+    \multicolumn{3}{l}{Fully supervised fine-tuning} \\
+    BERT-large    & 340M & 59.0 \\
+    RoBERTa-large & 340M & 62.1 \\
+    Flan-T5-Large & 783M & 65.9 \\[4pt]
+    \multicolumn{3}{l}{Few-shot prompting} \\
+    LLaMA-70B             & 70B & 44.0 \\
+    LLaMA-70B with CoT    & 70B & 47.8 \\
+    LLaMA-70B with ToT    & 70B & 48.4 \\
+    GPT-3.5-Turbo         &     & 58.3 \\
+    GPT-4                 &     & 64.2 \\
+    GPT-4 with CoT        &     & 68.9 \\
+    GPT-4 with CoT and SC &     & 69.5 \\
+    GPT-4 with ToT        &     & 70.0 \\[4pt]
+    \multicolumn{3}{l}{Logic-specific methods, GPT-4 base} \\
+    Logic-LM & & 78.1 \\
+    LINC     & & 73.1 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The five logical reasoning datasets used by Logic-LM, the reasoning type each one tests, the answer it asks for and the symbolic form it is solved in. Adapted from Pan and colleagues \cite{pan2023logiclm}.}
+  \label{tab:datasets}
+  \begin{tabular}{|l|l|l|l|}
+    \hline
+    Dataset & Reasoning type & Answer & Symbolic form \\
+    \hline
+    PrOntoQA         & Deductive, synthetic       & True, false          & Logic programming \\ \hline
+    ProofWriter      & Deductive over a rulebase  & True, false, unknown & Logic programming \\ \hline
+    FOLIO            & First-order logic          & True, false, unknown & First-order logic \\ \hline
+    LogicalDeduction & Ordering under constraints & Multiple choice      & Constraint satisfaction \\ \hline
+    AR-LSAT          & Analytical, law exam       & Multiple choice      & Boolean satisfiability \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Automated provers have their own problem collection, the Thousands of Problems for Theorem Provers (TPTP) library\footnote{TPTP: a public collection of problems for automated theorem provers, written in one common input format.} \cite{sutcliffe2017tptp}. Its problems are larger than those of FOLIO. Each has a known answer and a difficulty rating, the share of top provers that fail to solve it.
+
+\subsection{Models deciding validity}
+Early studies tested whether a model can decide that a conclusion follows from rules stated in language. Clark and colleagues trained transformers on facts and rules written in English, and their RuleTakers were right 99 percent of the time, even on longer chains than they had seen in training \cite{clark2020softreasoners}.
+
+Later work showed that these scores did not mean the rules were learned. Zhang and colleagues trained a BERT model on logic problems that have a known perfect solution. It was almost perfect on problems like its training data and failed on other problems of the same kind. It had learned patterns in the examples, not the rules \cite{zhang2022paradox}.
+
+Reasoning models, which think step by step before they answer, still make mistakes. Saparov and He found on PrOntoQA that single steps are usually correct but the model often picks the wrong next step, and longer proofs and proofs by cases are harder \cite{saparov2023prontoqa}.
+
+Accuracy drops as problems grow. Lin and colleagues set models the logic grid puzzles of ZebraLogic in increasing size, and OpenAI o1 solved 97.2 percent of the small puzzles but 42.5 percent of the largest ones \cite{lin2025zebralogic}. Liu and colleagues conclude in their survey that rigorous logical reasoning is not yet solved \cite{liu2025logical}.
+
+\subsection{Improving the answers}
+Liu and colleagues sort the methods that address this into three groups, better prompting, fine-tuning, and neuro-symbolic methods that place a symbolic tool behind the model \cite{liu2025logical}. The first group changes the prompt, not the model. Wei and colleagues showed that asking the model to work through a problem in intermediate steps, called chain-of-thought prompting, raises accuracy on arithmetic and logic over a model that answers in one go \cite{wei2022cot}. The next step was to train the reasoning in. OpenAI trained o1 in 2024 to produce a long chain of reasoning on its own \cite{openai2024o1card}, and DeepSeek followed in 2025 with the open-weight DeepSeek-R1 \cite{deepseek2025r1}. Current frontier models include this step in their main versions. The extra steps help, but a long answer can still look careful and reach a wrong verdict.
+
+The second group trains the model further, which open weights allow and closed models do not. Focused training can beat a larger general model on a narrow domain such as logic. Vossel and colleagues fine-tuned open models to translate natural language into FOL, and their 11-billion-parameter Flan-T5-XXL scored above DeepSeek-R1 and GPT-4o used without further training (Table~\ref{tab:nlfol}) \cite{vossel2025advancingfol}.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Translation accuracy from natural language to first-order logic on the MALLS and Willow test set, measured as logical equivalence to the reference formula. The fine-tuned open models were trained on the task, the other models were used without further training, and ccg2lambda is a rule-based parser. Adapted from Vossel and colleagues \cite{vossel2025advancingfol}.}
+  \label{tab:nlfol}
+  \begin{tabular}{l l l r}
+    \hline
+    Model & Size & Setting & Accuracy (\%) \\
+    \hline
+    Flan-T5-XXL      & 11B  & fine-tuned & 54.8 \\
+    Llama 3.1-8B     & 8B   & fine-tuned & 47.9 \\
+    DeepSeek-R1-0528 & 671B & few-shot   & 30.5 \\
+    GPT-4o           & n/a  & few-shot   & 29.1 \\
+    DeepSeek-V3-0324 & 671B & few-shot   & 23.2 \\
+    ccg2lambda       & n/a  & rule-based & 0.4  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The third group gives the model a tool, so that a deterministic program does the part the model is weak at. For logical reasoning the tool is a logic solver or a theorem prover. The model translates the premises and the question into FOL, and the prover decides whether the conclusion follows, so the inference step is exact. Olausson and colleagues built LINC on this plan with the Prover9 prover and reported a large gain over chain-of-thought prompting on the same model \cite{olausson2023linc}. Pan and colleagues followed the same plan in Logic-LM and added a step that feeds the solver's error message back to the model so that it can repair a faulty translation, which raised accuracy by about 39 percent over standard prompting \cite{pan2023logiclm}. The weak point is the translation step. A model that misreads a premise produces a sound proof of the wrong claim, and a loose translation can still land on the correct label. Pan and colleagues also report the share of generated formulas that the solver can run at all, which on FOLIO is about 80 percent for GPT-4, so the field measures the formula and the verdict apart.
+
+A model can also be asked to check its own answer. Huang and colleagues found that without outside feedback models rarely fix their answers and sometimes make them worse \cite{huang2024selfcorrect}. A separate verifier works better. Lightman and colleagues trained one on human labels of each reasoning step, and it helped a model solve 78 percent of a set of MATH problems \cite{lightman2023verify}. Such verifiers are models too, so they can also be wrong. Proof checkers, reviewed next, do not have this weakness.
+
+\subsection{Proof checking}
+A proof assistant is a program that checks a proof one step at a time. Its kernel is the small trusted core that accepts or rejects each step. The kernel accepts a proof only if every step correctly applies a rule from a fixed set, whoever wrote the proof. Lean 4 is one such assistant \cite{demoura2021lean4}.
+
+The loop in which a model writes a proof and a kernel checks it comes from formal mathematics. First and colleagues built Baldur, which asks a model for a whole proof at once. When the Isabelle kernel rejects it, Baldur gives the model the failed proof and the error message and asks again, and this retry step raised the proof rate \cite{first2023baldur}.
+
+Later systems train on Lean 4 proofs checked by the kernel. DeepSeek-Prover-V2 by Ren and colleagues \cite{xin2025deepseekproverv2} is an open model of this kind, and AlphaProof learned to find Lean proofs by reinforcement learning with Lean as the environment \cite{deepmind2025alphaproof}. Table~\ref{tab:provers} lists these systems with their checker and reported result.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Systems that generate formal proofs and the proof assistant that checks them. Results are quoted from each paper, and the benchmarks and sampling budgets differ, so the rows are not comparable.}
+  \label{tab:provers}
+  \begin{tabular}{|p{2.9cm}|p{2.0cm}|p{3.8cm}|p{5.0cm}|}
+    \hline
+    System & Checker & Benchmark & Reported result \\
+    \hline
+    Baldur & Isabelle/HOL & 6,336 theorems & 47.9\% for the best variant, 65.7\% together with the search tool Thor \\ \hline
+    DeepSeek-Prover-V2 & Lean 4 & miniF2F test set & 88.9\% \\ \hline
+    AlphaProof & Lean & International Mathematical Olympiad 2024 & 3 of the 5 non-geometry problems \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Automated theorem provers search for the proof themselves. Vampire \cite{kovacs2013vampire} and E \cite{schulz2019eprover} are first-order provers of this kind, and chapter~\ref{sec:design} describes how they search and why they run under a time limit.
+
+\subsection{Evaluation metrics}
+\label{subsec:metrics}
+Metrics depend on what the system returns. When it returns a label, as on FOLIO, the label is compared with the known answer. Accuracy is then the share of all problems whose label matches the known answer, so a wrong label and a missing one both count against it (Equation~\ref{eq:accuracy}).
+\begin{equation} \label{eq:accuracy}
+    \text{Accuracy} = \frac{\text{problems with the right label}}{\text{all problems}}
+\end{equation}
+
+When the system returns a proof, the label alone says little, because a correct label can come with a wrong proof. Work on proof generation therefore counts the problems for which a checker accepts the proof, and it reports how many attempts were needed \cite{first2023baldur}. Automated provers are compared by the number of problems they solve within a time limit and by the time they need, as in the yearly CASC competition on TPTP problems \cite{sutcliffe2017tptp}. Such a measure has no wrong answers, so it is a count of solved problems within a time limit $t$ (Equation~\ref{eq:solved}).
+\begin{equation} \label{eq:solved}
+    \text{Solved}(t) = \text{problems with an accepted proof or countermodel within } t \text{ seconds}
+\end{equation}
+
+These two measures say whether a system answers. This work also measures what an answer takes in time, attempts, tokens and price, and Table~\ref{tab:metrics} lists every measure of the comparison.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The measures used in this work.}
+  \label{tab:metrics}
+  \begin{tabular}{lp{0.66\textwidth}}
+    \hline
+    Measure & Meaning \\
+    \hline
+    Accuracy & Share of all problems with the right verdict, for the models in verdict mode \\
+    Solved within a time limit & Problems with an accepted proof or countermodel within the limit, for the provers and for the models in proof mode \\
+    Solved per rating band & The same count within each TPTP difficulty band \\
+    Median time & Median seconds per solved problem, from the first prompt or the start of the prover to the accepted answer \\
+    Attempts & Replies a model needed for an accepted answer, out of at most \maxAttempts{} \\
+    Rejections by reason & Rejected attempts counted by the reason of the checker, with a reply cut off at the output limit as one reason \\
+    Share cut off & Share of all attempts that stopped at the output limit \\
+    Tokens per solved problem & Output tokens of all attempts, divided by the problems solved \\
+    Tokens per proof & Median output tokens of an accepted answer \\
+    Cost per solved problem & Price of all tokens a model used on the set, divided by the problems it solved \\
+    Model first & Problems that a model answered before any prover when they run side by side \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The count of solved problems is the main measure. The others explain it, by showing how long an answer takes, how many replies it needs, why replies fail and what they cost.
+
+\subsection{Summary}
+The studies in this chapter are dated. They test models such as GPT-4 and the early reasoning models o1 and DeepSeek-R1, which are older than the models available in 2026, and they use different datasets and prompts, so their scores cannot be compared. The best FOLIO scores come from systems that pair a model with a solver, and they depend on a translation step that fails on a share of the formulas.
+
+As far as this review found, no study measures the whole generate-then-check loop on plain first-order validity. The loop is established in formal mathematics, while the studies of logical reasoning score the model's own label or its translation. There is also no measurement of how often a current model's proof passes a checker on first-order formulas, or of how such models compare with automated provers in problems solved and time. This work fills that gap.

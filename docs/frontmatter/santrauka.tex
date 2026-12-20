@@ -1,0 +1,10 @@
+% !TEX root = ../magistrinis.tex
+\begin{lithuanian}
+\sectionnonumnocontent{Santrauka}
+
+Automatiniai teoremų įrodytojai (angl. automated theorem provers), kai atsako, visada atsako teisingai, tačiau sudėtingoms pirmosios eilės logikos formulėms jų paieška gali užtrukti. Didieji kalbos modeliai (angl. large language models) atsako iš karto, tačiau kartais užtikrintai klysta. Šiame darbe tiriama, kaip gerai kalbos modeliai sprendžia pirmosios eilės logikos uždavinius, kai patys turi įrodyti savo atsakymą, ir jie lyginami su įrodytojais Vampire ir E. Modelis pateikia Lean 4 įrodymą, kad formulė tapačiai teisinga, arba baigtinį kontrpavyzdį (angl. countermodel), kad ne, o atsakymą tikrina Lean 4 branduolys, todėl įskaitomi tik teisingi atsakymai. Keturi modeliai tiriami su FOLIO ir TPTP uždaviniais ir lyginami su įrodytojais pagal išspręstų uždavinių skaičių, laiką ir kainą, esant skirtingam uždavinių sudėtingumui ir atsakymo ilgio limitui. Modeliai lėtesni už įrodytojus, tačiau išsprendžia kai kuriuos sunkius uždavinius, kurių įrodytojai neišsprendžia, todėl kartu jie išsprendžia daugiau nei atskirai. Galiausiai atvirų svorių modelis papildomai apmokomas (angl. fine-tuning) pagal savo paties priimtus atsakymus, ir apmokytas jis išsprendžia daugiau uždavinių trumpesniais atsakymais.
+TPTP uždaviniams, kurių atsakymas nežinomas, stipriausias modelis taip pat pateikia įrodymus, kuriuos tikrintuvas priima, ir jie rodo prieštaravimą šių uždavinių aksiomose.
+
+\raktiniaizodziai{didieji kalbos modeliai, loginis samprotavimas, pirmosios eilės logika, įrodymų tikrinimas, Lean 4, automatinis teoremų įrodymas, TPTP}
+\end{lithuanian}
+\newpage

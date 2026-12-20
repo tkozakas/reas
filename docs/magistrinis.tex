@@ -1,0 +1,67 @@
+\documentclass{VUMIFInfMagistrinis}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\newfontfamily\leanmono{DejaVuSansMono.ttf}
+\lstset{basicstyle=\leanmono\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,breakatwhitespace=true,extendedchars}
+% listings only knows 8-bit characters and moves wider ones ahead of the preceding token.
+\begingroup
+  \catcode0=12 %
+  \makeatletter
+  \g@addto@macro\lst@DefEC{\lst@CCECUse\lst@ProcessLetter ∀∃∧∨→↔⊕⟨⟩^^00}%
+\endgroup
+\input{generated/numbers}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+\university{Vilnius University}
+\faculty{Faculty of Mathematics and Informatics}
+\studyprogramme{Informatics study programme}
+\worktype{Master's thesis}
+\worktitle{Analysis of Artificial Neural Networks for Solving Reasoning Tasks}
+\secondworktitle{Loginių samprotavimų uždavinių sprendimo, naudojant dirbtinius neuroninius tinklus, galimybių tyrimas}
+\workauthor{Tomas Kozakas}
+\supervisor{Assoc. Prof. Dr. Haroldas Giedra}
+\reviewer{Doc., Dr. Asta Slotkienė}
+\date{Vilnius -- 2027}
+
+\bibliography{bibliografija}
+
+\begin{document}
+\maketitle
+
+\input{frontmatter/padeka}
+\input{frontmatter/summary}
+\input{frontmatter/santrauka}
+
+\tableofcontents
+
+\input{sections/01-introduction}
+
+\input{sections/02-related-work}
+
+\input{sections/03-design}
+
+\input{sections/04-results}
+
+\input{sections/05-fine-tuning}
+
+\input{sections/06-unknown-status}
+
+\input{sections/07-conclusions}
+
+\input{sections/08-declaration}
+
+\printbibliography[heading=bibintoc]
+
+\input{sections/09-abbreviations}
+
+\input{sections/10-appendix}
+
+\end{document}

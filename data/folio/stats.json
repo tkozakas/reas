@@ -1,0 +1,86 @@
+{
+  "source": "tasksource/folio",
+  "loaded": 1204,
+  "parsed": 747,
+  "consistent": 545,
+  "with_finite_model_or_valid": 545,
+  "unsupported": 457,
+  "disagree": 202,
+  "no_model": 0,
+  "available_per_kind": {
+    "entailed": 183,
+    "refuted": 120,
+    "open": 242
+  },
+  "sampled": 300,
+  "ok_outside_sampled_stories": 89,
+  "sampled_per_kind": {
+    "entailed": 100,
+    "refuted": 100,
+    "open": 100
+  },
+  "sampled_per_label": {
+    "True": 100,
+    "False": 100,
+    "Uncertain": 100
+  },
+  "loaded_per_label": {
+    "True": 460,
+    "False": 351,
+    "Uncertain": 393
+  },
+  "stage_by_label": {
+    "unsupported": {
+      "Uncertain": 146,
+      "True": 162,
+      "False": 149
+    },
+    "disagree": {
+      "True": 115,
+      "False": 82,
+      "Uncertain": 5
+    },
+    "no_model": {},
+    "ok": {
+      "True": 183,
+      "Uncertain": 242,
+      "False": 120
+    }
+  },
+  "exclusion_reasons": {
+    "unsupported: unsupported character '='": 182,
+    "disagree: vampire status CounterSatisfiable, expected Theorem": 112,
+    "disagree: premises -> not conclusion has status CounterSatisfiable": 77,
+    "unsupported: unexpected end of formula": 76,
+    "unsupported: unbound variable 'x'": 48,
+    "unsupported: trailing token ')'": 47,
+    "unsupported: unsupported character '-'": 31,
+    "unsupported: unbound variable 'y'": 19,
+    "disagree: vampire status Theorem, expected CounterSatisfiable": 8,
+    "unsupported: bad binder '('": 5,
+    "unsupported: unexpected term token '('": 4,
+    "unsupported: unsupported character 'è'": 4,
+    "unsupported: unsupported character \"'\"": 4,
+    "unsupported: unsupported character ':'": 3,
+    "unsupported: predicate HandedTo used with two arities": 3,
+    "unsupported: unexpected term token ')'": 3,
+    "unsupported: expected ',' or ')', got '.'": 3,
+    "unsupported: predicate Enjoy used with two arities": 3,
+    "disagree: vampire status ContradictoryAxioms, expected Theorem": 3,
+    "unsupported: unsupported character 'ś'": 3,
+    "unsupported: unbound variable 'y1984'": 3,
+    "unsupported: predicate BoughtToEarnProfitFrom used with two arities": 3,
+    "unsupported: predicate Can used with two arities": 2,
+    "unsupported: unsupported character '≠'": 2,
+    "disagree: vampire status ContradictoryAxioms, expected CounterSatisfiable": 2,
+    "unsupported: unsupported character 'Ś'": 2,
+    "unsupported: predicate GivenOutOn used with two arities": 2,
+    "unsupported: predicate Work used with two arities": 1,
+    "unsupported: expected ',' or ')', got 'bolt'": 1,
+    "unsupported: predicate CanInjure used with two arities": 1,
+    "unsupported: expected ')', got 'v'": 1,
+    "unsupported: unsupported character '⟷'": 1
+  },
+  "seed": 42,
+  "vampire_limit_seconds": 60
+}

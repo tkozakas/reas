@@ -1,0 +1,255 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setmonofont{DejaVuSansMono.ttf}[Scale=MatchLowercase]
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usetheme{Madrid}
+\usepackage{slides-theme/VUMIF}
+\setbeamertemplate{navigation symbols}{}
+\titlegraphic{\includegraphics[width=2cm]{slides-theme/MIF.png}}
+\addtobeamertemplate{author}{}{Supervisor: Assoc. Prof. Dr. Haroldas Giedra\par}
+\input{generated/numbers}
+
+\pgfplotsset{
+  slideplot/.style={grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+    label style={font=\footnotesize}, every axis plot/.append style={thick},
+    legend style={font=\scriptsize, draw=none, fill=none}},
+  bandaxis/.style={xmin=0, xmax=1, xtick={0,0.1,...,1}, enlarge x limits=0.03},
+  vampirestyle/.style={blue!70!black, mark=square*},
+  estyle/.style={violet!80!black, mark=triangle*, dashed},
+  carbonstyle/.style={red!75!black, mark=*},
+  kimistyle/.style={magenta!80!black, mark=diamond*},
+  gemmastyle/.style={orange!90!black, mark=o},
+  flashstyle/.style={cyan!70!black, mark=pentagon*, dashed},
+}
+
+\title[LLMs with a proof checker]{Analysis of Artificial Neural Networks for Solving Reasoning Tasks}
+\subtitle{Master's thesis, research work part III}
+\author[Tomas Kozakas]{Tomas Kozakas}
+\institute[VU MIF]{Vilnius University, Faculty of Mathematics and Informatics}
+\date{January 2027}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Introduction}
+\begin{frame}{Problem}
+  \begin{itemize}
+    \item Automated theorem provers are deterministic and always correct when they answer, but on hard formulas the search can take long.
+    \item Language models write an answer in one pass, but they sometimes give confident wrong answers.
+    \item If the model must also prove its answer, a proof checker can judge it as strictly as a prover.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Aim and objectives}
+  Aim: measure how well language models solve first-order logic tasks when they must prove their answers, and compare them with deterministic provers.
+  \vspace{0.8em}
+  \begin{itemize}
+    \item Build two formula sets with known validity, from FOLIO and from TPTP by difficulty.
+    \item Measure the models in verdict mode, without a checker.
+    \item Measure the models when they must prove their answers, checked by Lean.
+    \item Compare them with the provers Vampire and E, and test a hybrid that retries rejected answers.
+  \end{itemize}
+\end{frame}
+
+\section{Approach}
+\begin{frame}{Approach}
+  \begin{itemize}
+    \item The same formulas go to three kinds of solvers.
+    \begin{itemize}
+      \item Automated provers Vampire \vampireVersion{} and E \eproverVersion{}, \proverLimit{} s limit.
+      \item Verdict mode. The model only says valid or not valid.
+      \item Proof mode. The model gives a Lean 4 proof or a finite countermodel, Lean checks it, and a rejected answer is retried.
+    \end{itemize}
+    \item Models via OpenRouter: Gemini 4 Carbon (closed), Kimi K3 and Gemma 4 31B (open weights), and DeepSeek V4.1 Flash (open weights, the fine-tuning candidate).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The checker}
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/pipeline.tikz}}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Proofs pass a tactic whitelist without automation, then the Lean kernel.
+    \item Countermodels are also checked by the Lean kernel.
+    \item A rejected answer is retried with the checker's message, at most \maxAttempts{} attempts.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Formula sets}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      FOLIO
+      \begin{itemize}
+        \item \nConsistent{} of \nLoaded{} examples kept a label that Vampire confirmed.
+        \item \nSampled{} formulas sampled.
+        \item Both provers solve all of them in hundredths of a second, so FOLIO is too easy for the comparison.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      TPTP
+      \begin{itemize}
+        \item \tptpSelected{} problems from TPTP \tptpVersion{} in \tptpBands{} rating bands.
+        \item \tptpSelectedValid{} valid, \tptpSelectedNotValid{} not valid, \tptpNearMiss{} near-miss twins.
+        \item The rating is the share of state-of-the-art provers that fail on a problem.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Results}
+\begin{frame}{Results on TPTP}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering\tiny
+      \setlength{\tabcolsep}{2pt}
+      \resizebox{\linewidth}{!}{\input{generated/tables/tptp_proof.tex}}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item Within \tptpLongTime{} min in proof mode Carbon solves \tptpLimitCarbonShortWithin{}, Kimi \tptpLimitKimiShortWithin{} and DeepSeek Flash \tptpLimitFlashShortWithin{} of \tptpSelected{} problems, more than E and fewer than Vampire.
+        \item No accepted answer of any model was wrong.
+        \item Median time per solved problem: \tptpFlashHybridMedian{} to \tptpGemmaHybridMedian{} s for the models, \tptpVampireMedian{} s for Vampire.
+        \item Verdict mode answers more but is not always correct.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Higher output limit}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[slideplot, ybar, bar width=8pt, width=\linewidth, height=5.5cm, symbolic x coords={Carbon,Kimi,Gemma,Flash}, xtick=data, xticklabels={Carbon,Kimi,Gemma,DeepSeek Flash}, ymin=0, ymax=100, ylabel={Problems solved (\%)}, enlarge x limits=0.18, legend style={at={(0.5,-0.18)}, anchor=north, legend columns=2}, area legend]
+          \addplot[fill=cyan!40, draw=none] table[x=model, y=short] {generated/plots/tptp_limit.dat};
+          \addlegendentry{\tptpLimitShortTokens{} tokens}
+          \addplot[fill=blue!70!black, draw=none] table[x=model, y=long] {generated/plots/tptp_limit.dat};
+          \addlegendentry{\tptpLimitLongTokens{} tokens}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item Most proof attempts of Carbon, Kimi and DeepSeek Flash were cut off at the lower limit.
+        \item With a higher limit every model that was often cut off solves more, DeepSeek Flash the most.
+        \item Gemma gains little, because few of its attempts reach the limit.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Problems solved by difficulty}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[slideplot, bandaxis, width=0.85\linewidth, height=5.8cm, xlabel={TPTP rating band}, ylabel={Problems solved (of \tptpBandZeroZeroSelected{})},
+      ymin=0, ymax=21, legend columns=3, legend style={at={(0.5,-0.25)}, anchor=north}]
+      \addplot[vampirestyle] table[x=band, y=Vampire] {generated/plots/tptp_band_solve.dat};
+      \addplot[estyle] table[x=band, y=E] {generated/plots/tptp_band_solve.dat};
+      \addplot[carbonstyle] table[x=band, y=Carbon] {generated/plots/tptp_band_solve.dat};
+      \addplot[kimistyle] table[x=band, y=Kimi] {generated/plots/tptp_band_solve.dat};
+      \addplot[gemmastyle] table[x=band, y=Gemma] {generated/plots/tptp_band_solve.dat};
+      \addplot[flashstyle] table[x=band, y=Flash] {generated/plots/tptp_band_solve.dat};
+      \legend{Vampire, E, Carbon, Kimi, Gemma, DeepSeek Flash}
+    \end{axis}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Attempts and rejections}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[slideplot, width=\linewidth, height=5cm, xlabel={Attempt}, ylabel={Verified so far (\%)},
+          xtick={1,2,3,4,5}, ymin=0, ymax=100, legend pos=south east]
+          \addplot[carbonstyle] table[x=attempt, y=Carbon] {generated/plots/tptp_attempts.dat};
+          \addplot[kimistyle] table[x=attempt, y=Kimi] {generated/plots/tptp_attempts.dat};
+          \addplot[gemmastyle] table[x=attempt, y=Gemma] {generated/plots/tptp_attempts.dat};
+          \addplot[flashstyle] table[x=attempt, y=Flash] {generated/plots/tptp_attempts.dat};
+          \legend{Carbon, Kimi, Gemma, DeepSeek Flash}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Retries let every model solve more. Kimi goes from \tptpKimiHybridOne{}\% of the problems solved at the first attempt to \tptpKimiHybridSolved{}\%, DeepSeek Flash from \tptpFlashHybridOne{}\% to \tptpFlashHybridSolved{}\%.
+        \item For Carbon, Kimi and DeepSeek Flash most rejections are answers cut off at the \maxOutputTokens{}-token limit.
+        \item Gemma is mostly rejected for replies that are not valid JSON.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Provers and a model in a race}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[slideplot, bandaxis, width=\linewidth, height=5cm, xlabel={TPTP rating band}, ylabel={Problems solved (of \tptpBandZeroZeroSelected{})},
+          ymin=0, ymax=21, legend columns=2, legend style={at={(0.5,-0.3)}, anchor=north}]
+          \addplot[vampirestyle] table[x=band, y=Vampire] {generated/plots/tptp_portfolio_band.dat};
+          \addplot[gray!60!black, mark=x] table[x=band, y=Provers] {generated/plots/tptp_portfolio_band.dat};
+          \addplot[carbonstyle] table[x=band, y=ProversWithCarbon] {generated/plots/tptp_portfolio_band.dat};
+          \legend{Vampire, Vampire and E, {Vampire, E and Carbon}}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item Within \proverLimit{} s: Vampire \tptpRaceVampireShort{}, Vampire and E \tptpProversSolvedShort{} of \tptpSelected{}, and the models add almost nothing.
+        \item Within \tptpLongTime{} min: Vampire and E \tptpProversSolvedLong{}, with Carbon \tptpProversWithCarbonSolvedLong{}. A model adds problems, not speed.
+        \item The first verified answer wins, and Carbon is first only where the provers fail.
+        \item The new solutions are in the hardest bands.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Fine-tuning DeepSeek Flash}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering\tiny
+      \setlength{\tabcolsep}{2pt}
+      \resizebox{\linewidth}{!}{\input{generated/tables/ft_comparison.tex}}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item One LoRA run on \ftExamples{} of its own accepted answers from a TPTP training pool.
+        \item It solves \ftTunedProof{} problems against \ftBaseProof{} at the same output limit, with \ftGained{} gained and \ftLost{} lost.
+        \item It uses \ftTunedPerSolved{} thousand output tokens per solved problem against \ftBasePerSolved{}, and verdict mode barely changes.
+        \item The base model at the higher limit still solves more.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}{Limits}
+  \begin{itemize}
+    \item Each model was run once on \tptpSelected{} TPTP problems.
+    \item The suites were selected with Vampire, which favours Vampire.
+    \item The new solutions of the models rest on a few problems.
+    \item Unknown status problems: at \tptpLimitLongTokens{} tokens Lean accepts proofs of Carbon for \unsettledCarbonLongSolved{} of \unsettledSelected{}, all from a contradiction in the shared axioms that Lean and Vampire confirm.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions and next steps}
+  \begin{itemize}
+    \item Within \tptpLongTime{} min in proof mode Carbon solves \tptpLimitCarbonShortWithin{} of \tptpSelected{} TPTP problems and Vampire \tptpRaceVampireLong{}. Carbon accepts no wrong answer, but it is slower.
+    \item A higher output limit lets every model that was often cut off solve more, and DeepSeek Flash gains the most.
+    \item Fine-tuning DeepSeek Flash on its own accepted answers raises the problems it solves in proof mode from \ftBaseProof{} to \ftTunedProof{} at the same output limit.
+    \item Racing the model with the provers adds the hard problems the provers miss and keeps their speed on the rest.
+    \item Final thesis: grow the training data and compare the feedback modes.
+    \item Target the \tptpNeitherSolved{} problems that no prover and no model solved, with a higher output limit, a longer prover time limit and further training.
+  \end{itemize}
+\end{frame}
+
+\end{document}

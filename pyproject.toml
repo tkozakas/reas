@@ -1,0 +1,68 @@
+[project]
+name = "reas"
+version = "0.1.0"
+description = "Master's thesis at VU MIF: LaTeX sources and the experiment code"
+readme = "README.md"
+authors = [
+    { name = "Tomas Kozakas" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "datasets>=5.2.0",
+    "openai>=3.49.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+reas = "reas.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.4",
+    "mypy>=2.4.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D",                          # no docstring policy, comments only for a why
+    "COM812", "ISC001",           # clash with the formatter
+    "CPY001",                     # no copyright headers
+    "T201",                       # the CLI reports with print
+    "EM101", "EM102", "TRY003",   # the message belongs in the raise
+    "RUF001", "RUF002", "RUF003", # logic symbols in strings are intended
+    "PLC0415",                    # command modules import lazily to keep startup fast
+    "S603", "S607",               # fixed prover and Lean binaries
+    "ANN401",                     # Any only at the JSON boundary
+    "S311",                       # the sample draw is not security
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "INP001"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src/reas", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["datasets.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -q"
+
+[tool.coverage.run]
+source = ["reas"]

@@ -1,0 +1,8 @@
+% !TEX root = ../magistrinis.tex
+\sectionnonumnocontent{Summary}
+
+Automated theorem provers are always correct when they answer, but on hard first-order formulas their search can take long. Language models answer in one pass, but are sometimes confidently wrong. This work measures how well language models solve first-order logic tasks when they must prove their answer, and compares them with the provers Vampire and E. A model answers with a Lean 4 proof that a formula is valid or a finite countermodel that shows it is not, and the Lean kernel checks the answer, so only correct answers count. Four models are tested on FOLIO and TPTP problems and compared with the provers in problems solved, time and cost, across problem difficulty and output limits. The models are slower than the provers, but they solve some hard problems that the provers miss, so a model and a prover together solve more than either alone. Finally, an open-weights model is fine-tuned on its own accepted answers, which lets it solve more problems with shorter answers.
+On TPTP problems whose answer is not known, the strongest model also writes proofs that the checker accepts, and they point to a contradiction in the axioms of these problems.
+
+\keywords{large language models, logical reasoning, first-order logic, proof checking, Lean 4, automated theorem proving, TPTP}
+\newpage

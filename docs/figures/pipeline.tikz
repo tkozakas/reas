@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small,
+  box/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.1cm, minimum height=1.0cm},
+  tool/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+    text width=2.5cm, minimum height=0.9cm, fill=black!4},
+  lbl/.style={font=\footnotesize, align=center}]
+  \node[box] (f) {First-order formula};
+  \node[box, right=6mm of f] (p) {Lean statement as prompt};
+  \node[box, right=6mm of p] (m) {Language model};
+  \node[box, right=6mm of m] (r) {JSON reply};
+  \node[tool, above right=2mm and 8mm of r] (lean) {whitelist, then Lean kernel};
+  \node[tool, below right=2mm and 8mm of r] (ev) {schema, then Lean kernel};
+  \node[box, right=16mm of lean] (ok) {Verified answer};
+  \node[box, right=16mm of ev, dashed] (no) {No answer after \maxAttempts{} attempts};
+  \draw[->] (f) -- (p);
+  \draw[->] (p) -- (m);
+  \draw[->] (m) -- (r);
+  \draw[->] (r) -- node[lbl, above left] {proof} (lean.west);
+  \draw[->] (r) -- node[lbl, below left] {countermodel} (ev.west);
+  \draw[->] (lean) -- node[lbl, above] {accepted} (ok);
+  \draw[->] (ev.east) -- (ok.south west);
+  \draw[->, dashed] (lean.east) -- (no.north west);
+  \draw[->, dashed] (ev) -- (no);
+  \draw[->] (lean.north) -- ++(0,0.45) -| node[lbl, above, pos=0.25] {rejected: checker message, next attempt} (m.north);
+  \draw[->] (ev.south) -- ++(0,-0.45) -| node[lbl, below, pos=0.25] {rejected: checker message, next attempt} (m.south);
+\end{tikzpicture}

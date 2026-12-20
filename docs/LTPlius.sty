@@ -1,0 +1,48 @@
+% LTPlius.sty — Lithuanian-typography helpers on top of polyglossia.
+%% Copyright 2004-2007 Laurynas Biveinis. Licensed under LPPL 1.3 or later
+%% (http://www.latex-project.org/lppl.txt).
+%%
+%% This English edition keeps the helpers (section-number dot suffix, theorem
+%% heading order, description-label dot) and switches the default language to
+%% English; Lithuanian remains available for the Santrauka section via
+%% \begin{lithuanian} ... \end{lithuanian}.
+
+\NeedsTeXFormat{LaTeX2e}[1994/12/01]
+\ProvidesPackage{LTPlius}[2026/06/06 2.0.0 English-primary thesis additions]
+
+\RequirePackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{lithuanian}
+
+\RequirePackage{indentfirst}
+
+% Period after section numbers in headings and the TOC, but not in
+% cross-references. Implemented via \@seccntformat (headings) and a
+% \numberline wrapper (TOC) so we don't fight hyperref over \@sect.
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\AtBeginDocument{%
+  \let\LTP@origNumberline\numberline
+  \renewcommand{\numberline}[1]{\LTP@origNumberline{#1.}}%
+}
+
+% Period after \paragraph and \subparagraph headings.
+\newcommand{\@adddot}[1]{#1.}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\parindent}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries\@adddot}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{5}{\parindent}%
+  {3.25ex \@plus1ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries\@adddot}}
+
+% Theorem heading order: number, label, type, period.
+\def\@begintheorem#1#2{\trivlist
+  \item[\hskip \labelsep{\bfseries #2\ #1.}]\itshape}
+\def\@opargbegintheorem#1#2#3{\trivlist
+      \item[\hskip \labelsep{\bfseries #2\ (#3)\ #1.}]\itshape}
+
+\renewcommand*\descriptionlabel[1]{\hspace\labelsep
+                                \normalfont\bfseries #1.}

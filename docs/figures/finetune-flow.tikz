@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>={Latex[length=2mm]}, font=\small,
+  every node/.append style={execute at begin node={\setstretch{1}}},
+  box/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=1.0cm},
+  tool/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=1.0cm, fill=black!4},
+  res/.style={draw, rounded corners, align=center, inner sep=3pt,
+    text width=2.4cm, minimum height=0.8cm},
+  lbl/.style={font=\footnotesize, align=center}]
+  \node[box] (pool) {Training pool of \ftPool{} TPTP problems};
+  \node[tool, right=8mm of pool] (answers) {DeepSeek Flash answers once in proof mode};
+  \node[tool, right=8mm of answers] (check) {Lean check keeps accepted answers};
+  \node[box, right=8mm of check] (examples) {One training example per solved problem};
+
+  \node[tool, below=14mm of pool] (lora) {LoRA training on Fireworks};
+  \node[box, right=8mm of lora] (tuned) {Tuned model};
+  \node[res, text width=3.8cm, right=8mm of tuned] (eval) {Comparison with the base model at \maxOutputTokens{} tokens};
+
+  \node[lbl, above=3mm of check] (drop) {rejected:\\dropped};
+
+  \draw[->] (pool) -- (answers);
+  \draw[->] (answers) -- (check);
+  \draw[->] (check) -- (examples);
+  \draw[->, dashed] (check) -- (drop);
+  \draw[->] (examples.south) -- ++(0,-7mm) -| (lora.north);
+  \draw[->] (lora) -- (tuned);
+  \draw[->] (tuned) -- (eval);
+\end{tikzpicture}
